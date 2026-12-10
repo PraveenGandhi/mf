@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage · mf-web</title>
+  <title>Manage · MF App</title>
   {{> theme-init }}
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script type="module" src="/src/pages/manage.ts"></script>
 </head>
 <body data-page="manage">
-  {{> topbar }}
   <div class="shell">
+    {{> topbar }}
     {{> sidebar }}
     <main id="main" data-view="manage">
       <div class="page-head">
-        <h1>Manage</h1>
+        <h1><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Manage</h1>
         <span class="page-sub">Record, correct, or remove a transaction</span>
       </div>
       <form class="card form-grid" x-data="txnForm" @submit.prevent="save()">
         <label class="field">
           Date
-          <input type="date" x-model="date" required>
+          <input type="text" x-ref="dateInput" x-init="attachDate()" placeholder="Pick a date" required readonly>
         </label>
         <label class="field">
           Scheme
@@ -48,8 +49,8 @@
         </label>
         <p class="form-error" x-show="error" x-text="error"></p>
         <div class="form-actions">
-          <a class="btn ghost" href="./transactions.html" up-target="#main" up-history>Cancel</a>
-          <button class="btn danger" type="button" x-show="id" @click="remove()">Delete</button>
+          <button class="btn ghost" type="button" @click="cancel()">Cancel</button>
+          <button class="btn danger" type="button" x-show="id" :disabled="busy" @click="remove()">Delete</button>
           <button class="btn primary" type="submit" :disabled="busy">Save</button>
         </div>
       </form>

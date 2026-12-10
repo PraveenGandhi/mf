@@ -1,0 +1,20 @@
+<div class="card filter-bar" x-cloak x-show="$store.auth.user">
+  <label class="field grow">
+    <span>Scheme</span>
+    <select x-model.number="$store.filter.schemeId">
+      <option value="0">All schemes</option>
+      <template x-for="s in $store.schemes.list.filter(s => !s.isSwitched)" :key="s.id">
+        <option :value="s.id" x-text="s.name"></option>
+      </template>
+    </select>
+  </label>
+  <label class="field">
+    <span>From</span>
+    <input id="filter-from" type="text" placeholder="Any date">
+  </label>
+  <label class="field">
+    <span>To</span>
+    <input id="filter-to" type="text" placeholder="Any date">
+  </label>
+  <button class="btn ghost sm" type="button" @click="$store.filter.reset()">Reset</button>
+</div>

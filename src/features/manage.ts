@@ -1,6 +1,8 @@
 import '../main';
 import { Alpine } from '../alpine';
 import { addTxn, removeTxn, txnsStore, updateTxn } from '../data/transactions';
+import up from '../unpoly';
+import { attachDatePicker, setPickerDate } from '../datepicker';
 
 interface TxnForm {
   id: string | null;
@@ -21,6 +23,9 @@ interface TxnForm {
   onGross(): void;
   save(): Promise<void>;
   remove(): Promise<void>;
+  cancel(): void;
+  leave(): void;
+  attachDate(): void;
 }
 
 function round3(v: number): number {
@@ -41,25 +46,63 @@ Alpine.data('txnForm', (): TxnForm => ({
   unitsTouched: false,
   grossTouched: false,
   init() {
-    const id = new URLSearchParams(location.search).get('id');
+    // Edit links pass the row id through up-context (the layer does not touch
+    // the URL); a direct page load still reads ?id= from the address bar.
+    const layer = up.layer.current;
+    const context = (layer as unknown as { context?: { id?: string } }).context;
+    const href = (layer.isRoot() ? null : layer.location?.href) ?? location.href;
+    const id = context?.id ?? new URL(href, location.href).searchParams.get('id');
     if (!id) {
-      this.date = new Date().toISOString().slice(0, 10);
+      // Local date, not UTC: an IST morning would otherwise default to yesterday.
+      this.date = new Date().toLocaleDateString('en-CA');
       return;
     }
-    const txn = txnsStore().list.find((t) => t.id === id);
-    if (!txn) {
-      this.error = 'Transaction not found.';
+    const hydrate = () => {
+      const txn = txnsStore().list.find((t) => t.id === id);
+      if (!txn) {
+        this.error = 'Transaction not found.';
+        return;
+      }
+      this.id = txn.id;
+      this.date = txn.date;
+      this.scheme = txn.scheme;
+      this.amount = txn.amount;
+      this.nav = txn.nav;
+      this.units = txn.units;
+      this.grossAmount = txn.grossAmount;
+      this.unitsTouched = true;
+      this.grossTouched = true;
+    };
+    if (txnsStore().loaded) {
+      hydrate();
       return;
     }
-    this.id = txn.id;
-    this.date = txn.date;
-    this.scheme = txn.scheme;
-    this.amount = txn.amount;
-    this.nav = txn.nav;
-    this.units = txn.units;
-    this.grossAmount = txn.grossAmount;
-    this.unitsTouched = true;
-    this.grossTouched = true;
+    // Firestore data arrives async: hydrate once the store has it (a direct
+    // load of manage.html?id=… must not claim "not found" before then).
+    let done = false;
+    Alpine.effect(() => {
+      if (done || !txnsStore().loaded) return;
+      done = true;
+      hydrate();
+    });
+  },
+  attachDate() {
+    const el = (this as unknown as { $refs?: { dateInput?: HTMLInputElement } }).$refs?.dateInput;
+    if (!el) return;
+    attachDatePicker(el, {
+      value: this.date,
+      onChange: (iso) => {
+        this.date = iso;
+      },
+    });
+    // Firestore data (and the default date) can land after the picker exists.
+    Alpine.effect(() => {
+      const value = this.date;
+      const picker = (el as unknown as { _flatpickr?: { input: HTMLInputElement } })._flatpickr;
+      if (picker && picker.input.value !== value) {
+        setPickerDate(picker as never, value);
+      }
+    });
   },
   onAmount() {
     if (!this.grossTouched) this.grossAmount = this.amount;
@@ -101,7 +144,7 @@ Alpine.data('txnForm', (): TxnForm => ({
     try {
       if (this.id) await updateTxn(this.id, txn);
       else await addTxn(txn);
-      location.href = './transactions.html';
+      this.leave();
     } catch (err) {
       this.error = err instanceof Error ? err.message : 'Save failed.';
       this.busy = false;
@@ -113,10 +156,18 @@ Alpine.data('txnForm', (): TxnForm => ({
     this.busy = true;
     try {
       await removeTxn(this.id);
-      location.href = './transactions.html';
+      this.leave();
     } catch (err) {
       this.error = err instanceof Error ? err.message : 'Delete failed.';
       this.busy = false;
     }
+  },
+  /** Close the modal layer when open, else go back to the list page. */
+  leave() {
+    if (up.layer.current.isRoot()) location.href = './transactions.html';
+    else up.layer.current.close();
+  },
+  cancel() {
+    this.leave();
   },
 }));
