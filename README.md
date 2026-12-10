@@ -19,7 +19,7 @@ GitHub Pages (praveengandhi.github.io/mf)
 | Page | Purpose |
 |---|---|
 | `index.html` | Dashboard: invested / current / profit stats + value chart |
-| `transactions.html` | Filterable transaction list (DataTables-style filtering is client-side) |
+| `transactions.html` | Filterable transaction list |
 | `manage.html` | Create / edit / delete transactions |
 | `login.html` | Email + password sign-in |
 
@@ -30,54 +30,43 @@ npm install
 npm run dev -- --mode static   # VITE_STATIC=1: no Firebase, everything gated
 npm run check && npm test      # tsc --noEmit + vitest (XIRR golden fixtures vs the Go service)
 npm run build                  # dist/ for all four pages
+npm run emulators              # local Auth + Firestore emulators (demo-mf-web)
 ```
 
 `VITE_STATIC=1` builds run with no Firebase config at all — useful for offline
 UI work. Every protected page redirects to `login.html`, which reports
 "No Firebase config: sign-in is unavailable." on submit.
 
-### Real Firebase locally
+### Local development
 
-Create the two projects first (next section), then write the dev config:
+One Firebase project serves localhost and GitHub Pages; the web config
+(`public/config/firebase.json`) is committed — it holds only public
+identifiers, exactly like the deployed bundle. Local sign-in runs through the
+emulators (`npm run emulators` + `"useEmulators": true` in the config).
 
-```bash
-cp public/config/firebase.example.json public/config/firebase.dev.json
-# fill in the DEV project's values (Firebase console → Project settings)
-```
+App Check's production reCAPTCHA provider rejects localhost: for local work
+either use the emulators, or register a debug token in the App Check console
+and run with `VITE_APPCHECK_DEBUG_TOKEN=<token> npm run dev`.
 
-Both real config files are gitignored; only `firebase.example.json` is
-committed. To use the local Firebase emulators, add `"useEmulators": true`.
+## Firebase setup (single project)
 
-## Firebase setup — two projects, two domains
-
-Separate **dev** and **prod** projects so a leaked localhost credential can
-never touch production data.
-
-1. Create `mf-prod` (and optionally `mf-dev`) at console.firebase.google.com.
-2. Project settings → **Add web app** to each; copy each config into
-   `public/config/firebase.dev.json` (dev) and keep the prod values for secrets.
+1. Project `mf-portfolio` at console.firebase.google.com; add a **Web app**.
+2. Fill `public/config/firebase.json` with the values from Project settings.
 3. Authentication → Sign-in method → enable **Email/Password**; then
    Authentication → Users → add your single user.
 4. Authentication → Settings → **Authorized domains**: add
-   `praveengandhi.github.io` (localhost is pre-authorized).
+   `praveengandhi.github.io` (`localhost` and `127.0.0.1` are pre-authorized).
 5. Authentication → Settings → **Session length**: pick the shortest the
    console offers (floor is 1 hour). The app additionally hard-signs-out
    **30 minutes** after sign-in (`SESSION_TTL_MS` in `src/firebase.ts`) —
    single-user choice, independent of the console floor.
-6. **App Check** → register each web app with a reCAPTCHA key
+6. **App Check** → register the web app with a reCAPTCHA Enterprise key
    (`appCheckSiteKey` in the config). Start in *monitor* mode, then flip
    Firestore to *enforced* once real traffic verifies.
-7. Firestore → create database (production mode) → paste rules:
+7. Firestore → create database (production mode) → deploy the rules:
 
-   ```
-   rules_version = '2';
-   service cloud.firestore {
-     match /databases/{database}/documents {
-       match /users/{uid}/{document=**} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
-       }
-     }
-   }
+   ```bash
+   npx firebase-tools deploy --only firestore
    ```
 
 8. Seed transactions once:
@@ -90,34 +79,23 @@ never touch production data.
    The service-account key stays on disk outside the repo;
    `scripts/transactions-seed.json` (exported from the SQLite DB) is gitignored.
 
-## Secrets (GitHub repo settings)
-
-`Actions → Secrets and variables → Actions`:
-
-| Secret | Value |
-|---|---|
-| `FIREBASE_API_KEY` | prod project apiKey |
-| `FIREBASE_AUTH_DOMAIN` | `mf-prod….firebaseapp.com` |
-| `FIREBASE_PROJECT_ID` | prod projectId |
-| `FIREBASE_STORAGE_BUCKET` | prod storageBucket |
-| `FIREBASE_MESSAGING_SENDER_ID` | prod messagingSenderId |
-| `FIREBASE_APP_ID` | prod appId |
-| `FIREBASE_APPCHECK_SITE_KEY` | reCAPTCHA site key |
-
-`deploy.yml` writes `public/config/firebase.prod.json` from these before the
-build — no credential is committed to the repository.
+No GitHub secrets are needed: the Firebase web config is public identifiers
+only, committed like the app itself. The only credentials are the
+service-account key (on disk, outside the repo) and the seed data
+(`scripts/transactions-seed.json`, gitignored).
 
 ## Deploy
 
 Push to `main` → Actions runs `deploy.yml` → GitHub Pages.
 NAV history: `update-nav.yml` runs weekdays at 10:00 IST, appends new NAVs to
-`public/data/navs.csv` and commits.
+`public/data/navs.csv` and commits; the deploy workflow chains off its run.
 
 ## Security model
 
 - Transactions never appear in the repo or the static build — Firestore only,
   readable solely by `request.auth.uid == uid`.
-- App Check rejects non-browser clients once enforced.
-- Dev and prod are separate Firebase projects; prod secrets live only in
-  GitHub Actions secrets and the local service-account file.
+- App Check rejects non-browser clients once enforced; localhost uses a
+  registered debug token instead of the production provider.
+- The Firebase web config is fetched at runtime and gitignored; prod values
+  live only in GitHub Actions secrets and the local service-account file.
 - Sessions expire client-side after 30 minutes; the login page explains it.

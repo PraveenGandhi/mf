@@ -1,9 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each signed-in user owns exactly their own subtree; nothing is public.
+    // Single-user app: only praveengandhi.p@gmail.com may ever touch data.
+    // The Auth REST API still lets anyone mint an account with the public
+    // web API key; this rule makes such accounts see and write nothing.
     match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      function isOwner() {
+        return request.auth != null
+          && request.auth.uid == uid
+          && request.auth.token.email == 'praveengandhi.p@gmail.com';
+      }
+      allow read, write: if isOwner();
     }
   }
 }

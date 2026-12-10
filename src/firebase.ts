@@ -10,8 +10,8 @@ import {
   type User,
 } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore';
+import { loadFirebaseConfig, type FirebaseWebConfig } from './config';
 import { Alpine } from './alpine';
-import { loadFirebaseConfig } from './config';
 
 export interface AuthState {
   ready: boolean;
@@ -19,6 +19,24 @@ export interface AuthState {
   error: string | null;
   /** Set when the 30-minute session cap forced a sign-out. */
   expired: boolean;
+}
+/**
+ * App Check's production reCAPTCHA provider rejects localhost. In dev, use a
+ * registered debug token (VITE_APPCHECK_DEBUG_TOKEN) or skip App Check.
+ */
+function initializeAppCheckFor(app: FirebaseApp, config: FirebaseWebConfig): void {
+  const siteKey = config.appCheckSiteKey?.trim();
+  if (!siteKey) return;
+  if (import.meta.env.DEV) {
+    const debugToken = (import.meta.env.VITE_APPCHECK_DEBUG_TOKEN as string | undefined)?.trim();
+    if (!debugToken) return;
+    (globalThis as typeof globalThis & { FIREBASE_APPCHECK_DEBUG_TOKEN?: string }).FIREBASE_APPCHECK_DEBUG_TOKEN =
+      debugToken;
+  }
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(siteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
 }
 
 let auth: Auth | null = null;
@@ -85,12 +103,7 @@ export async function startFirebase(): Promise<void> {
 
   // App Check: requests without a valid reCAPTCHA token from this app are
   // rejected by Firestore once enforcement is switched on in the console.
-  if (config.appCheckSiteKey) {
-    initializeAppCheck(app, {
-      provider: new ReCaptchaEnterpriseProvider(config.appCheckSiteKey),
-      isTokenAutoRefreshEnabled: true,
-    });
-  }
+  initializeAppCheckFor(app, config);
 
   if (config.useEmulators) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099');

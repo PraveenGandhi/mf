@@ -7,28 +7,25 @@ export interface FirebaseWebConfig {
   appId: string;
   /** reCAPTCHA Enterprise site key registered with Firebase App Check. */
   appCheckSiteKey?: string;
-  /** Point Auth and Firestore at the local emulators. */
+  /** Connect Auth and Firestore to the local emulators. */
   useEmulators?: boolean;
 }
 
-const isLocal = (): boolean =>
-  ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-
 /**
- * Firebase config is fetched at runtime from public/config/ (gitignored): the
- * dev project serves localhost, the production project serves GitHub Pages.
- * Actions writes the prod file from repo secrets at build time, so no
- * credentials are committed. Returns null when the file is absent
- * (VITE_STATIC=1 dev, or config missing) — the app then runs in static mode
- * with everything locked behind the sign-in gate.
+ * One Firebase project serves localhost and GitHub Pages: `localhost`,
+ * `127.0.0.1` and the Pages domain are all in Authorized domains. The config
+ * lives in public/config/firebase.json (gitignored; Actions writes it from
+ * repo secrets at build time) and is fetched at runtime, so the bundle never
+ * bakes keys. Returns null when the file is absent (VITE_STATIC=1 dev, or
+ * config missing) — the app then runs in static mode with everything locked
+ * behind the sign-in gate.
  */
 export async function loadFirebaseConfig(): Promise<FirebaseWebConfig | null> {
   if (import.meta.env.VITE_STATIC === '1') return null;
 
-  const file = isLocal() ? 'config/firebase.dev.json' : 'config/firebase.prod.json';
   let response: Response;
   try {
-    response = await fetch(new URL(file, document.baseURI), { cache: 'no-store' });
+    response = await fetch(new URL('config/firebase.json', document.baseURI), { cache: 'no-store' });
   } catch {
     return null;
   }
@@ -41,7 +38,7 @@ export async function loadFirebaseConfig(): Promise<FirebaseWebConfig | null> {
   try {
     config = (await response.json()) as FirebaseWebConfig;
   } catch {
-    throw new Error(`${file} is not valid JSON`);
+    throw new Error('config/firebase.json is not valid JSON');
   }
   if (!config.apiKey || !config.projectId || !config.appId) return null;
   return config;
