@@ -29,6 +29,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
       - name: Write production Firebase config from repo secrets
         run: |
           mkdir -p public/config
