@@ -15,10 +15,19 @@ function configureUnpoly(): void {
   up.fragment.config.navigateOptions.transition = 'cross-fade';
 
   // Keep the sidebar's active-link state fresh across fragment swaps.
-  up.on('up:fragment:inserted', () => {
+  const syncPath = (): void => {
+    document.body.classList.remove('nav-open');
     const ui = Alpine.store('ui') as { path: string };
     ui.path = location.pathname;
+  };
+  up.on('up:fragment:inserted', (event) => {
+    // A modal mirrors its own URL into the address bar; only root-layer
+    // navigation may repaint the sidebar's active link.
+    const layer = (event as unknown as { layer?: { isRoot?: () => boolean } }).layer;
+    if (layer?.isRoot && !layer.isRoot()) return;
+    syncPath();
   });
+  up.on('up:layer:closed', syncPath);
 
   // Nothing loads through Unpoly while signed out (static files are public;
   // the gate below handles the visible redirect).
@@ -70,4 +79,8 @@ registerCompilers();
 
 document.addEventListener('auth:change', gate);
 void startFirebase();
-ensureAlpine();
+// Start Alpine after the whole module graph has evaluated: components are
+// registered via Alpine.data() in feature modules that still evaluate after
+// this one (an immediate start leaves their x-data uninitialized). A
+// microtask queued here runs once every module body has completed.
+queueMicrotask(() => ensureAlpine());

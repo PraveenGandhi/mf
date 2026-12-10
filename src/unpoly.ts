@@ -25,4 +25,14 @@ export interface Up {
   };
   link: { config: { followSelectors: string[] } };
   history: { url: string };
+  layer: {
+    root: {
+      location: { href: string } | null;
+    };
+    current: {
+      isRoot(): boolean;
+      close(): void;
+      location: { href: string } | null;
+    };
+  };
 }
