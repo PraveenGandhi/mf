@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · mf-web</title>
+  {{> theme-init }}
+  <script type="module" src="/src/pages/dashboard.ts"></script>
+</head>
+<body data-page="dashboard">
+  {{> topbar }}
+  <div class="shell">
+    {{> sidebar }}
+    <main id="main" data-view="dashboard">
+      <div class="page-head">
+        <h1>Dashboard</h1>
+        <span class="page-sub" x-show="$store.txns.loaded" x-text="`${$store.txns.list.length} transactions · as of ${$store.ui.totals().asOf ?? '—'}`"></span>
+      </div>
+      <div class="stack">
+        <section class="stats" x-cloak x-show="$store.auth.user">
+          <div class="stat">
+            <span class="stat-label">Invested</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().invested)"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Current value</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().running)"></span>
+            <span class="stat-sub" x-show="$store.ui.totals().asOf" x-text="'latest NAV ' + $store.ui.totals().asOf"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Profit / loss</span>
+            <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
+          </div>
+        </section>
+        <div class="card" x-cloak x-show="$store.auth.user">
+          <div class="chart"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

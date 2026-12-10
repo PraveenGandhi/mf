@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions · mf-web</title>
+  {{> theme-init }}
+  <script type="module" src="/src/pages/transactions.ts"></script>
+</head>
+<body data-page="transactions">
+  {{> topbar }}
+  <div class="shell">
+    {{> sidebar }}
+    <main id="main" data-view="transactions">
+      <div class="page-head">
+        <h1>Transactions</h1>
+        <span class="page-sub" x-show="$store.txns.loaded" x-text="`${$store.txns.list.length} transactions`"></span>
+        <a class="btn primary sm push" href="./manage.html" up-target="#main" up-history>Add transaction</a>
+      </div>
+      <div class="card" x-cloak x-show="$store.auth.user">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Scheme</th>
+                <th class="num">Amount</th>
+                <th class="num">NAV</th>
+                <th class="num">Units</th>
+                <th class="num">Gross</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="t in [...$store.txns.list].reverse()" :key="t.id">
+                <tr>
+                  <td x-text="t.date"></td>
+                  <td x-text="$store.ui.schemeName(t.scheme)"></td>
+                  <td class="num" x-text="$store.ui.num(t.amount, 0)"></td>
+                  <td class="num" x-text="$store.ui.num(t.nav, 4)"></td>
+                  <td class="num" x-text="$store.ui.qty(t.units)"></td>
+                  <td class="num" x-text="$store.ui.num(t.grossAmount, 0)"></td>
+                  <td>
+                    <div class="actions">
+                      <a class="btn ghost sm" :href="'./manage.html?id=' + t.id" up-target="#main" up-history>Edit</a>
+                      <button class="btn danger sm" @click="$store.txns.remove(t.id)">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+          <p class="empty" x-show="$store.txns.loaded && !$store.txns.list.length">
+            No transactions yet. <a href="./manage.html" up-target="#main" up-history>Add one</a>.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

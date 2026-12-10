@@ -1,0 +1,12 @@
+<aside class="side" x-cloak x-show="$store.auth.ready">
+  <div class="side-brand">mf<span class="brand-dot">&middot;</span>web</div>
+  <nav class="side-nav">
+    <a href="./index.html" up-target="#main" up-history :class="$store.ui.isDashboard ? 'is-active' : ''">Dashboard</a>
+    <a href="./transactions.html" up-target="#main" up-history :class="$store.ui.path.endsWith('/transactions.html') ? 'is-active' : ''">Transactions</a>
+    <a href="./manage.html" up-target="#main" up-history :class="$store.ui.path.endsWith('/manage.html') ? 'is-active' : ''">Manage</a>
+  </nav>
+  <div class="side-foot">
+    <button class="btn ghost sm" x-show="$store.auth.user" @click="$store.session.signOut()">Sign out</button>
+    <button class="btn ghost sm" @click="$store.ui.toggleTheme()" aria-label="Toggle theme">&#9681;</button>
+  </div>
+</aside>

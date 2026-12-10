@@ -1,0 +1,6 @@
+<header class="topbar">
+  <button class="nav-btn" @click="document.body.classList.add('nav-open')" aria-label="Open menu">&#9776;</button>
+  <span class="topbar-brand">mf<span style="color: var(--accent)">&middot;</span>web</span>
+  <button class="nav-btn" @click="$store.ui.toggleTheme()" aria-label="Toggle theme">&#9681;</button>
+</header>
+<div class="scrim" @click="document.body.classList.remove('nav-open')"></div>

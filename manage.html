@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage · mf-web</title>
+  {{> theme-init }}
+  <script type="module" src="/src/pages/manage.ts"></script>
+</head>
+<body data-page="manage">
+  {{> topbar }}
+  <div class="shell">
+    {{> sidebar }}
+    <main id="main" data-view="manage">
+      <div class="page-head">
+        <h1>Manage</h1>
+        <span class="page-sub">Record, correct, or remove a transaction</span>
+      </div>
+      <form class="card form-grid" x-data="txnForm" @submit.prevent="save()">
+        <label class="field">
+          Date
+          <input type="date" x-model="date" required>
+        </label>
+        <label class="field">
+          Scheme
+          <select x-model="scheme" required>
+            <option value="" disabled>Select a scheme</option>
+            <template x-for="s in $store.schemes.list" :key="s.id">
+              <option :value="s.id" x-text="s.name" :selected="String(s.id) === String(scheme)"></option>
+            </template>
+          </select>
+        </label>
+        <label class="field">
+          Amount
+          <input type="number" step="0.01" min="0" x-model.number="amount" @input="onAmount()" required>
+        </label>
+        <label class="field">
+          NAV
+          <input type="number" step="0.0001" min="0" x-model.number="nav" @input="onNav()" required>
+        </label>
+        <label class="field">
+          Units
+          <input type="number" step="0.001" min="0" x-model.number="units" @input="onUnits()" required>
+        </label>
+        <label class="field">
+          Gross amount
+          <input type="number" step="0.01" min="0" x-model.number="grossAmount" @input="onGross()" required>
+        </label>
+        <p class="form-error" x-show="error" x-text="error"></p>
+        <div class="form-actions">
+          <a class="btn ghost" href="./transactions.html" up-target="#main" up-history>Cancel</a>
+          <button class="btn danger" type="button" x-show="id" @click="remove()">Delete</button>
+          <button class="btn primary" type="submit" :disabled="busy">Save</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · mf-web</title>
+  {{> theme-init }}
+  <script type="module" src="/src/pages/login.ts"></script>
+</head>
+<body data-page="login">
+  <main id="main" data-view="login" class="auth-shell">
+    <form class="card auth-card" x-data="{ email: '', password: '' }" @submit.prevent="$store.session.signIn(email, password)">
+      <h1>Sign in</h1>
+      <p class="page-sub">Your portfolio stays private behind this sign-in.</p>
+      <label class="field">
+        Email
+        <input type="email" x-model="email" required autocomplete="username">
+      </label>
+      <label class="field">
+        Password
+        <input type="password" x-model="password" required autocomplete="current-password">
+      </label>
+      <p class="form-error" x-show="$store.auth.error" x-text="$store.auth.error"></p>
+      <p class="form-error" x-show="$store.auth.expired" x-text="'Session expired after 30 minutes — sign in again.'"></p>
+      <button class="btn primary auth-submit" type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>
