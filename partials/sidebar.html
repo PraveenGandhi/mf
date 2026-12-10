@@ -1,12 +1,20 @@
 <aside class="side" x-cloak x-show="$store.auth.ready">
-  <div class="side-brand">mf<span class="brand-dot">&middot;</span>web</div>
-  <nav class="side-nav">
-    <a href="./index.html" up-target="#main" up-history :class="$store.ui.isDashboard ? 'is-active' : ''">Dashboard</a>
-    <a href="./transactions.html" up-target="#main" up-history :class="$store.ui.path.endsWith('/transactions.html') ? 'is-active' : ''">Transactions</a>
-    <a href="./manage.html" up-target="#main" up-history :class="$store.ui.path.endsWith('/manage.html') ? 'is-active' : ''">Manage</a>
-  </nav>
-  <div class="side-foot">
-    <button class="btn ghost sm" x-show="$store.auth.user" @click="$store.session.signOut()">Sign out</button>
-    <button class="btn ghost sm" @click="$store.ui.toggleTheme()" aria-label="Toggle theme">&#9681;</button>
+  <div class="side-brand">
+    <svg class="brand-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="12" fill="#0e7468"/>
+      <path d="M15 45V32M27 45V25M39 45V36M51 45V19" stroke="#f1fbf8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M47 19h4v4" stroke="#f1fbf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand-label">MF<span class="brand-dot">App</span></span>
   </div>
+  <nav class="side-nav">
+    <a href="./index.html" up-target="#main" up-history :class="$store.ui.isDashboard ? 'is-active' : ''">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="./transactions.html" up-target="#main" up-history :class="$store.ui.path.endsWith('/transactions.html') ? 'is-active' : ''">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+      Transactions
+    </a>
+  </nav>
 </aside>

@@ -3,29 +3,50 @@
 .shell {
   display: grid;
   grid-template-columns: var(--side-w) minmax(0, 1fr);
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr);
   min-height: 100vh;
 }
 
 .side {
+  grid-column: 1;
+  grid-row: 1 / -1;
   position: sticky;
   top: 0;
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding: 18px 14px;
   border-right: 1px solid var(--border);
   background: var(--surface);
 }
 
+/* Brand band: same height and shade as the topbar so the two read as one strip. */
 .side-brand {
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: var(--topbar-h);
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  padding: 4px 10px 16px;
+  letter-spacing: -0.01em;
 
   .brand-dot {
     color: var(--accent);
   }
+}
+
+.brand-ico {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.side-nav {
+  padding: 12px 0;
+  overflow-y: auto;
 }
 
 .side-nav {
@@ -37,9 +58,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 42px;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 8px 24px;
     color: var(--ink-soft);
     font-weight: 500;
 
@@ -55,46 +75,81 @@
   }
 }
 
-.side-foot {
-  margin-top: auto;
-  display: flex;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.main {
+#main {
+  grid-column: 2;
+  grid-row: 2;
   min-width: 0;
-  padding: clamp(16px, 3vw, 32px);
-  max-width: 1280px;
+  padding: 24px clamp(20px, 2vw, 28px) 48px;
 }
 
 .topbar {
-  display: none;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--topbar-h);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 0 clamp(20px, 2vw, 28px);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* The sidebar carries the brand and drawer button on desktop. */
+@media (min-width: 1024px) {
+  .topbar .nav-menu,
+  .topbar-brand {
+    display: none;
+  }
+}
+
+.topbar-brand {
+  font-weight: 700;
+}
+
+.user-name {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (max-width: 1023px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--topbar-h) minmax(0, 1fr);
   }
 
   .topbar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: var(--topbar-h);
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    padding: 0 10px;
-    border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(8px);
+    grid-column: 1;
+    /* 44px icon buttons inset their glyph ~13px, so 3px puts the hamburger
+       glyph on the content's 16px edge; the bordered user pill aligns by its
+       edge instead, hence the 16px right padding. */
+    padding: 0 16px 0 3px;
+  }
+
+  #main {
+    grid-column: 1;
   }
 
   .topbar-brand {
-    font-weight: 700;
     margin-right: auto;
+    /* 44px button box insets its 18px glyph by 13px; pull the title back so
+       its visual gap matches the body's icon-to-title gap (8px). */
+    margin-left: -15px;
+  }
+
+  .user-name {
+    max-width: 12ch;
   }
 
   .side {
@@ -128,8 +183,8 @@
     pointer-events: auto;
   }
 
-  .main {
-    padding: 16px;
+  #main {
+    padding: 18px 16px;
   }
 }
 
@@ -166,8 +221,8 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 18px;
+  gap: 8px 14px;
+  margin-bottom: 22px;
 
   h1 {
     font-size: 20px;
@@ -181,5 +236,10 @@
 
 .stack {
   display: grid;
-  gap: 16px;
+  gap: 18px;
+}
+
+/* Grid children default to min-content width; wide tables must scroll instead. */
+.stack > * {
+  min-width: 0;
 }
