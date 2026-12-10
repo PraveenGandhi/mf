@@ -1,0 +1,29 @@
+name: Update NAV data
+
+# NAV history grows daily: fetch new values for every fund and append them to
+# public/data/navs.csv, then commit. Manual dispatch exists for catch-ups.
+on:
+  schedule:
+    - cron: '30 4 * * 1-5' # 10:00 IST, weekdays after AMFI updates
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-navs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-navs.mjs
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore(data): daily NAV update'
+          file_pattern: 'public/data/navs.csv'

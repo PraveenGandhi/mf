@@ -1,0 +1,11 @@
+node_modules/
+dist/
+tmp/
+.vite/
+
+# Local secrets & private data (never commit)
+public/config/firebase.dev.json
+public/config/firebase.prod.json
+scripts/transactions-seed.json
+.idea/
+*.log
