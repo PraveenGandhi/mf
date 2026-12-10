@@ -1,0 +1,134 @@
+[
+ {
+  "name": "dca with mixed flows",
+  "payments": [
+   {
+    "date": "2022-09-01",
+    "amount": -10000
+   },
+   {
+    "date": "2023-03-15",
+    "amount": -5000
+   },
+   {
+    "date": "2024-06-01",
+    "amount": 18000
+   }
+  ],
+  "expected": 0.12262338781371505
+ },
+ {
+  "name": "high return needs guess scan",
+  "payments": [
+   {
+    "date": "2020-01-01",
+    "amount": -1000
+   },
+   {
+    "date": "2020-12-31",
+    "amount": 3000
+   }
+  ],
+  "expected": 1.9999999999999998
+ },
+ {
+  "name": "loss",
+  "payments": [
+   {
+    "date": "2022-01-01",
+    "amount": -10000
+   },
+   {
+    "date": "2023-01-01",
+    "amount": 5000
+   }
+  ],
+  "expected": -0.5
+ },
+ {
+  "name": "invalid all positive",
+  "payments": [
+   {
+    "date": "2022-01-01",
+    "amount": 1000
+   },
+   {
+    "date": "2023-01-01",
+    "amount": 2000
+   }
+  ],
+  "expected": null
+ },
+ {
+  "name": "invalid all negative",
+  "payments": [
+   {
+    "date": "2022-01-01",
+    "amount": -1000
+   },
+   {
+    "date": "2023-01-01",
+    "amount": -2000
+   }
+  ],
+  "expected": null
+ },
+ {
+  "name": "single pair within a year",
+  "payments": [
+   {
+    "date": "2023-01-01",
+    "amount": -12000
+   },
+   {
+    "date": "2023-11-30",
+    "amount": 12500
+   }
+  ],
+  "expected": 0.04576097780604799
+ },
+ {
+  "name": "sip many flows then redeem",
+  "payments": [
+   {
+    "date": "2023-01-05",
+    "amount": -2000
+   },
+   {
+    "date": "2023-02-05",
+    "amount": -2000
+   },
+   {
+    "date": "2023-03-05",
+    "amount": -2000
+   },
+   {
+    "date": "2023-04-05",
+    "amount": -2000
+   },
+   {
+    "date": "2023-05-05",
+    "amount": -2000
+   },
+   {
+    "date": "2024-01-10",
+    "amount": 11000
+   }
+  ],
+  "expected": 0.11864788320597631
+ },
+ {
+  "name": "same day flows",
+  "payments": [
+   {
+    "date": "2024-01-01",
+    "amount": -5000
+   },
+   {
+    "date": "2024-01-02",
+    "amount": 5100
+   }
+  ],
+  "expected": 1376.4082919660314
+ }
+]
