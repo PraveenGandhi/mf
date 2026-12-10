@@ -18,6 +18,8 @@ export interface AuthState {
   ready: boolean;
   user: User | null;
   error: string | null;
+  /** True while the Google popup flow is in flight. */
+  pending: boolean;
   /** Set when the 30-minute session cap forced a sign-out. */
   expired: boolean;
 }
@@ -88,7 +90,7 @@ export function isLoginPage(): boolean {
 
 /** Boot Firebase (or the static fallback) and mirror session state into Alpine. */
 export async function startFirebase(): Promise<void> {
-  Alpine.store('auth', { ready: false, user: null, error: null, expired: false } as AuthState);
+  Alpine.store('auth', { ready: false, user: null, error: null, pending: false, expired: false } as AuthState);
   const state = Alpine.store('auth') as AuthState;
   try {
     state.expired = localStorage.getItem('mf-session-expired') === '1';
@@ -182,10 +184,13 @@ export async function signInWithGoogle(): Promise<void> {
     return;
   }
   state.error = null;
+  state.pending = true;
   try {
     await signInWithPopup(auth, new GoogleAuthProvider());
   } catch (err) {
     state.error = googleError(err);
+  } finally {
+    state.pending = false;
   }
 }
 
