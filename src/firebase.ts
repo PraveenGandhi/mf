@@ -3,8 +3,9 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-ch
 import {
   connectAuthEmulator,
   getAuth,
+  GoogleAuthProvider,
   onAuthStateChanged,
-  signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   type Auth,
   type User,
@@ -20,6 +21,13 @@ export interface AuthState {
   /** Set when the 30-minute session cap forced a sign-out. */
   expired: boolean;
 }
+
+/**
+ * Single-user app: only this Google account may ever use the app. Firestore
+ * rules enforce the same check server-side; this gate signs out anyone else
+ * the moment they land in a session.
+ */
+export const OWNER_EMAIL = 'praveengandhi.p@gmail.com';
 /**
  * App Check's production reCAPTCHA provider rejects localhost. In dev, use a
  * registered debug token (VITE_APPCHECK_DEBUG_TOKEN) or skip App Check.
@@ -110,7 +118,17 @@ export async function startFirebase(): Promise<void> {
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
   }
 
-  onAuthStateChanged(auth, (user) => {
+  const currentAuth = auth;
+  onAuthStateChanged(currentAuth, (user) => {
+    if (user && user.email !== OWNER_EMAIL) {
+      // Not the owner: sign out immediately (rules would deny all data anyway).
+      state.user = null;
+      state.ready = true;
+      state.error = 'Access is restricted to the app owner.';
+      void signOut(currentAuth);
+      document.dispatchEvent(new CustomEvent('auth:change'));
+      return;
+    }
     state.user = user;
     state.ready = true;
     state.error = null;
@@ -137,8 +155,27 @@ export function getFirebaseAuth(): Auth | null {
   return auth;
 }
 
-/** Email/password sign-in; failures land on the auth store for the form. */
-export async function signIn(email: string, password: string): Promise<void> {
+
+function googleError(err: unknown): string {
+  const code = (err as { code?: string } | null)?.code ?? '';
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+    return 'Sign-in cancelled.';
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'The browser blocked the sign-in popup — allow popups for this site.';
+  }
+  if (
+    code === 'auth/operation-not-allowed' ||
+    code === 'auth/configuration-not-found' ||
+    code === 'auth/unauthorized-domain'
+  ) {
+    return 'Google sign-in is not enabled for this project yet.';
+  }
+  return 'Sign-in failed. Try again.';
+}
+
+/** Google popup sign-in; failures land on the auth store for the page. */
+export async function signInWithGoogle(): Promise<void> {
   const state = Alpine.store('auth') as AuthState;
   if (!auth) {
     state.error = 'No Firebase config: sign-in is unavailable.';
@@ -146,9 +183,9 @@ export async function signIn(email: string, password: string): Promise<void> {
   }
   state.error = null;
   try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch {
-    state.error = 'Sign-in failed: check your email and password.';
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (err) {
+    state.error = googleError(err);
   }
 }
 

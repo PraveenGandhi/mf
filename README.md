@@ -8,8 +8,7 @@ committed CSV that a scheduled Action appends to daily.
 ```
 GitHub Pages (praveengandhi.github.io/mf)
         │
-        ├── Firebase Auth (email/password, single user)
-        ├── Firestore (transactions only — private)
+        ├── Firebase Auth (Continue with Google, owner email only)
         ├── public/data/schemes.json + navs.csv (public fund reference data)
         └── update-nav Action (weekdays 10:00 IST, appends to navs.csv)
 ```
@@ -21,10 +20,9 @@ GitHub Pages (praveengandhi.github.io/mf)
 | `index.html` | Dashboard: invested / current / profit stats + value chart |
 | `transactions.html` | Filterable transaction list |
 | `manage.html` | Create / edit / delete transactions |
-| `login.html` | Email + password sign-in |
+| `login.html` | "Continue with Google" sign-in |
 
 ## Development
-
 ```bash
 npm install
 npm run dev -- --mode static   # VITE_STATIC=1: no Firebase, everything gated
@@ -35,14 +33,15 @@ npm run emulators              # local Auth + Firestore emulators (demo-mf-web)
 
 `VITE_STATIC=1` builds run with no Firebase config at all — useful for offline
 UI work. Every protected page redirects to `login.html`, which reports
-"No Firebase config: sign-in is unavailable." on submit.
+"No Firebase config: sign-in is unavailable." on button press.
 
 ### Local development
 
 One Firebase project serves localhost and GitHub Pages; the web config
 (`public/config/firebase.json`) is committed — it holds only public
-identifiers, exactly like the deployed bundle. Local sign-in runs through the
-emulators (`npm run emulators` + `"useEmulators": true` in the config).
+identifiers, exactly like the deployed bundle. Local sign-in runs the Google
+popup against the emulators (`npm run emulators` + `"useEmulators": true` in
+the config; the emulator accepts any Google-style sign-in).
 
 App Check's production reCAPTCHA provider rejects localhost: for local work
 either use the emulators, or register a debug token in the App Check console
@@ -50,20 +49,25 @@ and run with `VITE_APPCHECK_DEBUG_TOKEN=<token> npm run dev`.
 
 ## Firebase setup (single project)
 
-1. Project `mf-portfolio` at console.firebase.google.com; add a **Web app**.
-2. Fill `public/config/firebase.json` with the values from Project settings.
-3. Authentication → Sign-in method → enable **Email/Password**; then
-   Authentication → Users → add your single user.
-4. Authentication → Settings → **Authorized domains**: add
-   `praveengandhi.github.io` (`localhost` and `127.0.0.1` are pre-authorized).
-5. Authentication → Settings → **Session length**: pick the shortest the
+1. Project `mf-portfolio-ppg` at console.firebase.google.com; a **Web app**
+   (`mf`) exists; `public/config/firebase.json` carries its values.
+2. Authentication → **Get started** → enable **Google** as the sign-in
+   provider with your account as the support email. No user is created by
+   hand: the first sign-in with `praveengandhi.p@gmail.com` creates it.
+   Any other Google account is signed out immediately by the app and denied
+   all data access by the rules.
+3. Authentication → Settings → **Authorized domains**: `localhost` and
+   `127.0.0.1` are pre-authorized; `praveengandhi.github.io` must be added.
+4. Authentication → Settings → **Session length**: pick the shortest the
    console offers (floor is 1 hour). The app additionally hard-signs-out
    **30 minutes** after sign-in (`SESSION_TTL_MS` in `src/firebase.ts`) —
    single-user choice, independent of the console floor.
-6. **App Check** → register the web app with a reCAPTCHA Enterprise key
-   (`appCheckSiteKey` in the config). Start in *monitor* mode, then flip
-   Firestore to *enforced* once real traffic verifies.
-7. Firestore → create database (production mode) → deploy the rules:
+5. **App Check** → the web app is registered with the reCAPTCHA Enterprise
+   key `6LcZPEQuAAAAAJz2-2ZAihasDk0tfAcEk3BWY2Sz` (`appCheckSiteKey` in the
+   config). Start in *monitor* mode, then flip Firestore to *enforced* once
+   real traffic verifies.
+6. Firestore → database `(default)` exists (us-central1, native mode) →
+   rules deployed from `firebase/firestore.rules`; redeploy after edits:
 
    ```bash
    npx firebase-tools deploy --only firestore

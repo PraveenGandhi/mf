@@ -1,5 +1,5 @@
 import { Alpine } from './alpine';
-import { signIn, signOutUser } from './firebase';
+import { signInWithGoogle, signOutUser } from './firebase';
 import type { NavSeries, Scheme, Txn } from './types';
 import { summary } from './calc/series';
 
@@ -16,7 +16,7 @@ export interface UiStore {
 }
 
 export interface SessionStore {
-  signIn(email: string, password: string): void;
+  signIn(): void;
   signOut(): void;
 }
 
@@ -67,8 +67,8 @@ export function initStores(): void {
   } as UiStore);
 
   Alpine.store('session', {
-    signIn(email, password) {
-      void signIn(email, password);
+    signIn() {
+      void signInWithGoogle();
     },
     signOut() {
       void signOutUser();
