@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDailySeries, latestNav, summary } from './series';
-import type { NavSeries, Txn } from '../types';
+import { buildDailySeries, chartTxns, filterTxns, latestNav, summary, xirr } from './series';
+import type { NavSeries, Scheme, Txn } from '../types';
 
 const NAVS: NavSeries = {
   '1': { '2024-01-01': 10, '2024-01-02': 11, '2024-01-03': 12 },
@@ -35,18 +35,18 @@ describe('buildDailySeries', () => {
     expect(points[2]).toEqual({ date: '2024-01-03', invested: 15_000, running: 17_100, profit: 2_100 });
   });
 
-  it('contributes nothing on days with a missing NAV (v_transactions parity)', () => {
-    const txns = [txn({ date: '2024-01-01', amount: 10_000, units: 1_000 })];
+  it('drops days with no NAV at all and keeps partial-nav days (v_transactions parity)', () => {
+    const txns = [
+      txn({ id: '1', date: '2024-01-01', amount: 10_000, units: 1_000 }),
+      txn({ id: '2', scheme: 2, date: '2024-01-01', amount: 5_000, units: 100 }),
+    ];
     const partial: NavSeries = { '1': { '2024-01-01': 10, '2024-01-03': 12 } };
     const points = buildDailySeries(txns, partial);
 
-    expect(points[1].running).toBe(0);
-    expect(points[2].running).toBe(12_000);
-  });
-
-  it('returns [] without transactions or without any NAV history', () => {
-    expect(buildDailySeries([], NAVS)).toEqual([]);
-    expect(buildDailySeries([txn({ date: '2024-01-01' })], {})).toEqual([]);
+    // 2024-01-02 has no NAV for any scheme: no view rows, no chart point.
+    expect(points.map((p) => p.date)).toEqual(['2024-01-01', '2024-01-03']);
+    // 2024-01-03 values only scheme 1 (scheme 2 has no NAV that day).
+    expect(points[1]).toEqual({ date: '2024-01-03', invested: 15_000, running: 12_000, profit: -3_000 });
   });
 });
 
@@ -67,5 +67,46 @@ describe('latestNav + summary', () => {
       profit: 2_100,
       asOf: '2024-01-03',
     });
+  });
+});
+
+describe('chartTxns + filterTxns', () => {
+  const schemes: Scheme[] = [
+    { id: 1, name: 'A', typeId: 1, mfId: null, isSwitched: false },
+    { id: 2, name: 'B', typeId: 2, mfId: null, isSwitched: true },
+  ];
+
+  it('drops switched schemes and negative switch-out rows (v_transactions parity)', () => {
+    const txns = [
+      txn({ id: '1', scheme: 1, amount: 10_000 }),
+      txn({ id: '2', scheme: 2, amount: 5_000 }),
+      txn({ id: '3', scheme: 1, amount: -4_000 }),
+    ];
+    expect(chartTxns(txns, schemes)).toEqual([txns[0]]);
+  });
+
+  it('filters by scheme and inclusive date range', () => {
+    const txns = [
+      txn({ id: '1', scheme: 1, date: '2024-01-01' }),
+      txn({ id: '2', scheme: 2, date: '2024-01-02' }),
+      txn({ id: '3', scheme: 1, date: '2024-01-03' }),
+    ];
+    expect(filterTxns(txns, { schemeId: 0, startDate: '', endDate: '' })).toHaveLength(3);
+    expect(filterTxns(txns, { schemeId: 1, startDate: '', endDate: '' })).toEqual([txns[0], txns[2]]);
+    expect(filterTxns(txns, { schemeId: 0, startDate: '2024-01-02', endDate: '2024-01-02' })).toEqual([txns[1]]);
+    expect(filterTxns(txns, { schemeId: 0, startDate: '2024-01-01', endDate: '2024-01-03' })).toHaveLength(3);
+  });
+});
+
+describe('xirr', () => {
+  it('solves the rate for payments plus the final running value', () => {
+    // Invest 1000 at 10 NAV (100 units); NAV doubles over ~6 months.
+    const navs: NavSeries = { '1': { '2024-01-01': 10, '2024-06-30': 20 } };
+    const txns = [txn({ date: '2024-01-01', amount: 1_000, nav: 10, units: 100 })];
+    expect(xirr(txns, navs)).toBeGreaterThan(0.9);
+  });
+  it('returns null without transactions or without a final value', () => {
+    expect(xirr([], NAVS)).toBeNull();
+    expect(xirr([txn({ date: '2024-01-01' })], {})).toBeNull();
   });
 });

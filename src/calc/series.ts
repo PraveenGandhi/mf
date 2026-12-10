@@ -1,4 +1,5 @@
-import type { DailyPoint, NavSeries, Txn } from '../types';
+import { computeXirr } from './xirr';
+import type { DailyPoint, NavSeries, Scheme, Txn } from '../types';
 
 const MS_PER_DAY = 86_400_000;
 
@@ -6,8 +7,9 @@ const MS_PER_DAY = 86_400_000;
  * Daily invested vs. running value, mirroring the v_transactions SQL view:
  * invested accumulates transaction amounts from their date onward; running is
  * nav(date, scheme) * units summed over effective transactions. A missing NAV
- * on a day contributes nothing for that day (view parity — the source dips the
- * same way, which is why nav history gets backfilled).
+ * contributes nothing for that day, and days where no transaction has a NAV
+ * at all produce no row at all (weekends/holidays stay off the charts — view
+ * parity, which is why nav gaps get backfilled).
  */
 export function buildDailySeries(txns: Txn[], navs: NavSeries): DailyPoint[] {
   if (!txns.length) return [];
@@ -38,6 +40,9 @@ export function buildDailySeries(txns: Txn[], navs: NavSeries): DailyPoint[] {
       const price = navs[String(t.scheme)]?.[date];
       if (price != null) running += price * t.units;
     }
+    // A day on which no transaction has a NAV generates no v_transactions
+    // rows, so the source chart simply skips it.
+    if (invested > 0 && running === 0) continue;
     points.push({ date, invested, running, profit: running - invested });
   }
   return points;
@@ -68,4 +73,47 @@ export function summary(
     if (!asOf || nav.date > asOf) asOf = nav.date;
   }
   return { invested, running, profit: running - invested, asOf };
+}
+
+export interface TxnFilter {
+  /** 0 = all schemes */
+  schemeId: number;
+  /** Inclusive YYYY-MM-DD; '' = open start */
+  startDate: string;
+  /** Inclusive YYYY-MM-DD; '' = open end */
+  endDate: string;
+}
+
+/** Search-form scope (App.sql parity): scheme + inclusive txn-date range. */
+export function filterTxns(txns: Txn[], f: TxnFilter): Txn[] {
+  return txns.filter(
+    (t) =>
+      (f.schemeId === 0 || t.scheme === f.schemeId) &&
+      (!f.startDate || t.date >= f.startDate) &&
+      (!f.endDate || t.date <= f.endDate),
+  );
+}
+
+/**
+ * Chart scope parity with the Go v_transactions view: only non-switched
+ * schemes participate (their NAVs drop out of the view) and only positive
+ * amounts (switch-out/redemption rows are negative and excluded).
+ */
+export function chartTxns(txns: Txn[], schemes: Scheme[]): Txn[] {
+  const switched = new Set(schemes.filter((s) => s.isSwitched).map((s) => s.id));
+  return txns.filter((t) => t.amount > 0 && !switched.has(t.scheme));
+}
+
+/**
+ * XIRR parity with dataService.getXirr: every transaction is a positive
+ * payment and the final running value is paid back (negated) on its date.
+ */
+export function xirr(txns: Txn[], navs: NavSeries): number | null {
+  if (!txns.length) return null;
+  const points = buildDailySeries(txns, navs);
+  const last = points[points.length - 1];
+  if (!last || last.running <= 0) return null;
+  const payments = txns.map((t) => ({ date: t.date, amount: t.amount }));
+  payments.push({ date: last.date, amount: -last.running });
+  return computeXirr(payments);
 }
