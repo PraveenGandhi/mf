@@ -3,21 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard · mf-web</title>
+  <title>Dashboard · MF App</title>
   {{> theme-init }}
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script type="module" src="/src/pages/dashboard.ts"></script>
 </head>
 <body data-page="dashboard">
-  {{> topbar }}
   <div class="shell">
+    {{> topbar }}
     {{> sidebar }}
     <main id="main" data-view="dashboard">
       <div class="page-head">
-        <h1>Dashboard</h1>
-        <span class="page-sub" x-show="$store.txns.loaded" x-text="`${$store.txns.list.length} transactions · as of ${$store.ui.totals().asOf ?? '—'}`"></span>
+        <h1><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Dashboard</h1>
+        <span class="page-sub" id="dashboard-sub"></span>
       </div>
-      <div class="stack">
-        <section class="stats" x-cloak x-show="$store.auth.user">
+      <div class="stack" x-cloak x-show="$store.auth.user">
+        {{> filters }}
+        <section class="stats stats-meta">
+          <div class="stat">
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+              Transactions
+            </span>
+            <span class="stat-value" x-text="$store.ui.txnCount()"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              XIRR
+            </span>
+            <span class="stat-value" :class="$store.ui.xirrRate() != null ? ($store.ui.xirrRate() >= 0 ? 'gain' : 'loss') : ''" x-text="$store.ui.xirrRate() == null ? '—' : ($store.ui.xirrRate() * 100).toFixed(2) + '%'"></span>
+          </div>
+        </section>
+        <section class="stats">
           <div class="stat">
             <span class="stat-label">Invested</span>
             <span class="stat-value" x-text="$store.ui.money($store.ui.totals().invested)"></span>
@@ -32,9 +50,7 @@
             <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
           </div>
         </section>
-        <div class="card" x-cloak x-show="$store.auth.user">
-          <div class="chart"></div>
-        </div>
+        <div class="cards charts-2" id="dashboard-cards"></div>
       </div>
     </main>
   </div>

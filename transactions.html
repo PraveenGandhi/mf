@@ -3,56 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transactions · mf-web</title>
+  <title>Transactions · MF App</title>
   {{> theme-init }}
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script type="module" src="/src/pages/transactions.ts"></script>
 </head>
 <body data-page="transactions">
-  {{> topbar }}
   <div class="shell">
+    {{> topbar }}
     {{> sidebar }}
     <main id="main" data-view="transactions">
       <div class="page-head">
-        <h1>Transactions</h1>
-        <span class="page-sub" x-show="$store.txns.loaded" x-text="`${$store.txns.list.length} transactions`"></span>
-        <a class="btn primary sm push" href="./manage.html" up-target="#main" up-history>Add transaction</a>
+        <h1><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg> Transactions</h1>
+        <span class="page-sub" id="transactions-sub"></span>
       </div>
-      <div class="card" x-cloak x-show="$store.auth.user">
-        <div class="table-wrap">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Scheme</th>
-                <th class="num">Amount</th>
-                <th class="num">NAV</th>
-                <th class="num">Units</th>
-                <th class="num">Gross</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <template x-for="t in [...$store.txns.list].reverse()" :key="t.id">
-                <tr>
-                  <td x-text="t.date"></td>
-                  <td x-text="$store.ui.schemeName(t.scheme)"></td>
-                  <td class="num" x-text="$store.ui.num(t.amount, 0)"></td>
-                  <td class="num" x-text="$store.ui.num(t.nav, 4)"></td>
-                  <td class="num" x-text="$store.ui.qty(t.units)"></td>
-                  <td class="num" x-text="$store.ui.num(t.grossAmount, 0)"></td>
-                  <td>
-                    <div class="actions">
-                      <a class="btn ghost sm" :href="'./manage.html?id=' + t.id" up-target="#main" up-history>Edit</a>
-                      <button class="btn danger sm" @click="$store.txns.remove(t.id)">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-              </template>
-            </tbody>
-          </table>
-          <p class="empty" x-show="$store.txns.loaded && !$store.txns.list.length">
-            No transactions yet. <a href="./manage.html" up-target="#main" up-history>Add one</a>.
-          </p>
+      <div class="stack" x-cloak x-show="$store.auth.user">
+        {{> filters }}
+        <section class="stats stats-meta">
+          <div class="stat">
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+              Transactions
+            </span>
+            <span class="stat-value" x-text="$store.ui.txnCount()"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              XIRR
+            </span>
+            <span class="stat-value" :class="$store.ui.xirrRate() != null ? ($store.ui.xirrRate() >= 0 ? 'gain' : 'loss') : ''" x-text="$store.ui.xirrRate() == null ? '—' : ($store.ui.xirrRate() * 100).toFixed(2) + '%'"></span>
+          </div>
+        </section>
+        <section class="stats">
+          <div class="stat">
+            <span class="stat-label">Invested</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().invested)"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Current value</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().running)"></span>
+            <span class="stat-sub" x-show="$store.ui.totals().asOf" x-text="'latest NAV ' + $store.ui.totals().asOf"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Profit / loss</span>
+            <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
+          </div>
+        </section>
+        <div class="stack" x-data="{ tab: 0 }">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab" :class="tab === 0 ? 'is-active' : ''" @click="tab = 0"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg> List</button>
+            <button type="button" class="tab" :class="tab === 1 ? 'is-active' : ''" @click="tab = 1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16V6"/></svg> Charts</button>
+          </div>
+          <div x-show="tab === 0">
+            <div class="table-block">
+              <div class="table-toolbar">
+                <a class="btn primary sm" href="./manage.html" up-target="#main" up-layer="new" up-size="medium" up-history="false">Add transaction</a>
+                <input type="search" id="txn-search" placeholder="Search transactions…" aria-label="Search transactions">
+              </div>
+              <div class="table-wrap">
+              <table class="table" id="txn-table">
+                <thead>
+                  <tr>
+                    <th data-sort="scheme" class="sortable">Scheme</th>
+                    <th data-sort="date" class="sortable">Date</th>
+                    <th data-sort="invested" class="sortable num">Invested</th>
+                    <th data-sort="today" class="sortable num">Today</th>
+                    <th data-sort="pl" class="sortable num">Profit / loss</th>
+                    <th data-sort="pct" class="sortable num">Profit / loss %</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="txn-list-body"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+          <div x-show="tab === 1">
+            <div class="cards" id="txn-charts"></div>
+          </div>
         </div>
       </div>
     </main>

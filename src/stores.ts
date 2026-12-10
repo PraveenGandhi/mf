@@ -1,7 +1,7 @@
 import { Alpine } from './alpine';
 import { signInWithGoogle, signOutUser } from './firebase';
 import type { NavSeries, Scheme, Txn } from './types';
-import { summary } from './calc/series';
+import { chartTxns, filterTxns, summary, xirr } from './calc/series';
 
 export interface UiStore {
   /** Current pathname; kept fresh across fragment swaps by the router glue. */
@@ -12,6 +12,9 @@ export interface UiStore {
   num(v: number | null, digits?: number): string;
   qty(v: number | null): string;
   schemeName(id: number): string;
+  scopedTxns(): Txn[];
+  txnCount(): number;
+  xirrRate(): number | null;
   toggleTheme(): void;
 }
 
@@ -29,7 +32,21 @@ export function initStores(): void {
     },
     totals() {
       const txns = Alpine.store('txns') as { list: Txn[] };
-      return summary(txns.list, (Alpine.store('navs') as { data: NavSeries }).data);
+      const schemes = Alpine.store('schemes') as { list: Scheme[] } | undefined;
+      const filter = filterStore();
+      const scoped = chartTxns(filterTxns(txns.list, filter), schemes?.list ?? []);
+      return summary(scoped, (Alpine.store('navs') as { data: NavSeries }).data);
+    },
+    scopedTxns() {
+      const txns = Alpine.store('txns') as { list: Txn[] };
+      const schemes = Alpine.store('schemes') as { list: Scheme[] } | undefined;
+      return chartTxns(filterTxns(txns.list, filterStore()), schemes?.list ?? []);
+    },
+    txnCount() {
+      return this.scopedTxns().length;
+    },
+    xirrRate() {
+      return xirr(this.scopedTxns(), (Alpine.store('navs') as { data: NavSeries }).data);
     },
     money(v) {
       if (v == null) return '—';
@@ -77,6 +94,16 @@ export function initStores(): void {
 
   Alpine.store('schemes', { list: [] as Scheme[], loaded: false });
   Alpine.store('navs', { data: {} as NavSeries, loaded: false });
+  Alpine.store('filter', {
+    schemeId: 0,
+    startDate: '',
+    endDate: '',
+    reset() {
+      this.schemeId = 0;
+      this.startDate = '';
+      this.endDate = '';
+    },
+  } as FilterStore);
 }
 
 export function schemesStore(): { list: Scheme[]; loaded: boolean } {
@@ -85,4 +112,18 @@ export function schemesStore(): { list: Scheme[]; loaded: boolean } {
 
 export function navsStore(): { data: NavSeries; loaded: boolean } {
   return Alpine.store('navs') as { data: NavSeries; loaded: boolean };
+}
+
+export interface FilterStore {
+  /** 0 = all schemes */
+  schemeId: number;
+  /** Inclusive YYYY-MM-DD or '' */
+  startDate: string;
+  /** Inclusive YYYY-MM-DD or '' */
+  endDate: string;
+  reset(): void;
+}
+
+export function filterStore(): FilterStore {
+  return Alpine.store('filter') as FilterStore;
 }
