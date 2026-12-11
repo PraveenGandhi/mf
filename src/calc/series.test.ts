@@ -35,18 +35,41 @@ describe('buildDailySeries', () => {
     expect(points[2]).toEqual({ date: '2024-01-03', invested: 15_000, running: 17_100, profit: 2_100 });
   });
 
-  it('drops days with no NAV at all and keeps partial-nav days (v_transactions parity)', () => {
+  it('carries the previous NAV forward for funds whose NAV is not published yet', () => {
     const txns = [
       txn({ id: '1', date: '2024-01-01', amount: 10_000, units: 1_000 }),
       txn({ id: '2', scheme: 2, date: '2024-01-01', amount: 5_000, units: 100 }),
     ];
+    // Scheme 1 skips 2024-01-02; scheme 2 has no NAV at all.
     const partial: NavSeries = { '1': { '2024-01-01': 10, '2024-01-03': 12 } };
     const points = buildDailySeries(txns, partial);
 
-    // 2024-01-02 has no NAV for any scheme: no view rows, no chart point.
-    expect(points.map((p) => p.date)).toEqual(['2024-01-01', '2024-01-03']);
-    // 2024-01-03 values only scheme 1 (scheme 2 has no NAV that day).
-    expect(points[1]).toEqual({ date: '2024-01-03', invested: 15_000, running: 12_000, profit: -3_000 });
+    // 2024-01-02 keeps scheme 1's last known NAV instead of dropping the day.
+    expect(points.map((p) => p.date)).toEqual(['2024-01-01', '2024-01-02', '2024-01-03']);
+    expect(points[1]).toEqual({ date: '2024-01-02', invested: 15_000, running: 10_000, profit: -5_000 });
+    // Scheme 2 never had a NAV, so it still contributes nothing.
+    expect(points[2]).toEqual({ date: '2024-01-03', invested: 15_000, running: 12_000, profit: -3_000 });
+  });
+
+  it('holds a lagging fund at its latest NAV on the final day', () => {
+    const txns = [
+      txn({ id: '1', date: '2024-01-01', amount: 10_000, units: 1_000 }),
+      txn({ id: '2', scheme: 2, date: '2024-01-01', amount: 5_000, units: 100 }),
+    ];
+    // Scheme 2 published through 2024-01-01 only; scheme 1 through 01-03.
+    const lagging: NavSeries = {
+      '1': { '2024-01-01': 10, '2024-01-02': 11, '2024-01-03': 12 },
+      '2': { '2024-01-01': 50 },
+    };
+    const points = buildDailySeries(txns, lagging);
+
+    expect(points.at(-1)).toEqual({ date: '2024-01-03', invested: 15_000, running: 17_000, profit: 2_000 });
+  });
+
+  it('skips days before any fund has a NAV', () => {
+    const txns = [txn({ date: '2024-01-01', amount: 1_000, units: 100 })];
+    const none: NavSeries = {};
+    expect(buildDailySeries(txns, none)).toEqual([]);
   });
 });
 

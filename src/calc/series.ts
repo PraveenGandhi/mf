@@ -6,10 +6,12 @@ const MS_PER_DAY = 86_400_000;
 /**
  * Daily invested vs. running value, mirroring the v_transactions SQL view:
  * invested accumulates transaction amounts from their date onward; running is
- * nav(date, scheme) * units summed over effective transactions. A missing NAV
- * contributes nothing for that day, and days where no transaction has a NAV
- * at all produce no row at all (weekends/holidays stay off the charts — view
- * parity, which is why nav gaps get backfilled).
+ * nav(date, scheme) * units summed over effective transactions.
+ *
+ * AMFI publishes some funds hours after others, so a fund can lack today's
+ * NAV while the rest have it. Rather than dropping that fund's value for the
+ * day, its most recent earlier NAV is carried forward (no forward-fill before
+ * a fund's first NAV). Days where no fund has any NAV at all produce no row.
  */
 export function buildDailySeries(txns: Txn[], navs: NavSeries): DailyPoint[] {
   if (!txns.length) return [];
@@ -25,8 +27,29 @@ export function buildDailySeries(txns: Txn[], navs: NavSeries): DailyPoint[] {
 
   const sorted = [...txns].sort((a, b) => a.date.localeCompare(b.date));
   const points: DailyPoint[] = [];
+  const cursors = new Map<number, NavCursor | null>();
   let invested = 0;
   let next = 0;
+
+  /** NAV on `date` for a scheme, carrying the previous value forward. */
+  const navOn = (scheme: number, date: string): number | null => {
+    if (!cursors.has(scheme)) {
+      const series = navs[String(scheme)];
+      if (!series) {
+        cursors.set(scheme, null);
+      } else {
+        const dates = Object.keys(series).sort();
+        cursors.set(scheme, { dates, values: dates.map((d) => series[d]), index: -1, value: null });
+      }
+    }
+    const cursor = cursors.get(scheme) ?? null;
+    if (!cursor) return null;
+    while (cursor.index + 1 < cursor.dates.length && cursor.dates[cursor.index + 1] <= date) {
+      cursor.index += 1;
+      cursor.value = cursor.values[cursor.index];
+    }
+    return cursor.value;
+  };
 
   for (let day = start; day <= end; day += MS_PER_DAY) {
     const date = new Date(day).toISOString().slice(0, 10);
@@ -37,15 +60,21 @@ export function buildDailySeries(txns: Txn[], navs: NavSeries): DailyPoint[] {
     let running = 0;
     for (let i = 0; i < next; i++) {
       const t = sorted[i];
-      const price = navs[String(t.scheme)]?.[date];
+      const price = navOn(t.scheme, date);
       if (price != null) running += price * t.units;
     }
-    // A day on which no transaction has a NAV generates no v_transactions
-    // rows, so the source chart simply skips it.
+    // No fund has any NAV yet on this day (e.g. before the first publication).
     if (invested > 0 && running === 0) continue;
     points.push({ date, invested, running, profit: running - invested });
   }
   return points;
+}
+
+interface NavCursor {
+  dates: string[];
+  values: number[];
+  index: number;
+  value: number | null;
 }
 
 /** Latest known NAV for one scheme's series. */
