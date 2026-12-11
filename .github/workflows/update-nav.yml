@@ -4,7 +4,10 @@ name: Update NAV data
 # public/data/navs.csv, then commit. Manual dispatch exists for catch-ups.
 on:
   schedule:
-    - cron: '30 21 * * 1-5' # 03:00 IST Tue-Sat: 21:30 UTC the previous day, after AMFI publishes the day's NAVs
+    # 03:00 IST Tue-Sat: after AMFI settles the previous day's NAVs.
+    - cron: '30 21 * * 1-5'
+    # 13:00 IST Mon-Fri: catches funds that publish only around noon.
+    - cron: '30 7 * * 1-5'
   workflow_dispatch:
 
 permissions:
