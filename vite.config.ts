@@ -48,6 +48,7 @@ export default defineConfig({
         main: resolve('index.html'),
         transactions: resolve('transactions.html'),
         manage: resolve('manage.html'),
+        stats: resolve('stats.html'),
         login: resolve('login.html'),
       },
       output: {

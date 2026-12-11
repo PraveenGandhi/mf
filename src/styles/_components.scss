@@ -737,3 +737,20 @@ body .flatpickr-calendar .numInputWrapper:hover {
     background: var(--surface-2);
   }
 }
+
+.section-title {
+  margin: 4px 0 -6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-btn.is-refreshing .ico {
+  animation: spin 0.9s linear infinite;
+}
+
+.empty {
+  width: 100%;
+}

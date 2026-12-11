@@ -7,3 +7,4 @@ import './dashboard';
 import './filters';
 import './transactions';
 import './manage';
+import './stats';

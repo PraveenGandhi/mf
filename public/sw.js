@@ -9,6 +9,7 @@ const SHELL_FILES = [
   './index.html',
   './transactions.html',
   './manage.html',
+  './stats.html',
   './login.html',
   './manifest.webmanifest',
   './favicon.svg',

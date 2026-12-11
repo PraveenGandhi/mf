@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistics · MF App</title>
+  {{> theme-init }}
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0e7468">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MF App">
+  <script type="module" src="/src/pages/stats.ts"></script>
+</head>
+<body data-page="stats">
+  <div class="shell">
+    {{> topbar }}
+    {{> sidebar }}
+    <main id="main" data-view="stats">
+      <div class="page-head">
+        <h1><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg> Statistics</h1>
+        <span class="page-sub" id="stats-sub"></span>
+      </div>
+      <div class="stack" x-cloak x-show="$store.auth.user">
+        {{> filters }}
+        <section class="stats stats-meta">
+          <div class="stat">
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+              Transactions
+            </span>
+            <span class="stat-value" x-text="$store.ui.txnCount()"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              XIRR
+            </span>
+            <span class="stat-value" :class="$store.ui.xirrRate() != null ? ($store.ui.xirrRate() >= 0 ? 'gain' : 'loss') : ''" x-text="$store.ui.xirrRate() == null ? '—' : ($store.ui.xirrRate() * 100).toFixed(2) + '%'"></span>
+          </div>
+        </section>
+        <section class="stats">
+          <div class="stat">
+            <span class="stat-label">Invested</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().invested)"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Current value</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().running)"></span>
+            <span class="stat-sub" x-show="$store.ui.totals().asOf" x-text="'latest NAV ' + $store.ui.totals().asOf"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Profit / loss</span>
+            <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
+          </div>
+        </section>
+        <h2 class="section-title">Allocation</h2>
+        <div class="cards charts">
+          <article class="card">
+            <div class="card-head"><span class="card-title">Current value by fund</span></div>
+            <div class="chart chart-card" id="stats-allocation"></div>
+          </article>
+        </div>
+        <h2 class="section-title">By fund</h2>
+        <div class="table-wrap">
+          <table class="table" id="stats-funds">
+            <thead>
+              <tr>
+                <th>Fund</th>
+                <th class="num">First buy</th>
+                <th class="num">Days</th>
+                <th class="num">Invested</th>
+                <th class="num">Current</th>
+                <th class="num">Profit / loss</th>
+                <th class="num">P/L %</th>
+                <th class="num">XIRR</th>
+                <th class="num">1d NAV</th>
+              </tr>
+            </thead>
+            <tbody id="stats-funds-body"></tbody>
+          </table>
+        </div>
+        <h2 class="section-title">By period</h2>
+        <div class="table-wrap">
+          <table class="table" id="stats-periods">
+            <thead>
+              <tr>
+                <th>Window</th>
+                <th class="num">Start value</th>
+                <th class="num">Net invested</th>
+                <th class="num">Profit / loss</th>
+                <th class="num">Return %</th>
+              </tr>
+            </thead>
+            <tbody id="stats-periods-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -136,7 +136,13 @@ export function initDashboard(host: HTMLElement): () => void {
 
     grid.replaceChildren();
     destroyAll();
-    if (!overall.length) return;
+    if (!overall.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No transactions match the selected filter';
+      grid.appendChild(empty);
+      return;
+    }
 
     const groups = groupByScheme(txns);
     const cards: CardModel[] = [

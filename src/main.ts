@@ -49,7 +49,7 @@ function gate(): void {
   void bootstrapData();
 }
 
-async function bootstrapData(): Promise<void> {
+export async function bootstrapData(): Promise<void> {
   const [schemes, navs] = await Promise.all([
     fetchSchemes().catch((err) => {
       console.error('schemes load failed', err);
@@ -87,6 +87,19 @@ queueMicrotask(() => ensureAlpine());
 
 // Offline support: the service worker caches the app shell and NAV data.
 // Dev serves unbundled modules, so it stays out of the way there.
+// Manual data refresh from the topbar: re-fetch NAVs and schemes without a
+// full page reload (useful when the app runs from the PWA cache).
+const ui = Alpine.store('ui') as unknown as { refreshing: boolean; refresh(): Promise<void> };
+ui.refreshing = false;
+ui.refresh = async () => {
+  ui.refreshing = true;
+  try {
+    await bootstrapData();
+  } finally {
+    ui.refreshing = false;
+  }
+};
+
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker

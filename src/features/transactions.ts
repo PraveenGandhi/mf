@@ -134,6 +134,16 @@ export function initTransactions(host: HTMLElement): () => void {
       .filter((row) => !needle || `${row.scheme} ${row.date}`.toLowerCase().includes(needle))
       .sort(compare);
 
+    if (!visible.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 7;
+      td.className = 'empty';
+      td.textContent = rowModels.length ? 'No transactions match this search' : 'No transactions';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+
     for (const row of visible) {
       const tr = document.createElement('tr');
       const valueCells: [string, string][] = [
@@ -290,6 +300,14 @@ export function initTransactions(host: HTMLElement): () => void {
       cards.push(txnCard(name, t.date, t.amount, points));
     }
 
+    if (!cards.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No transactions match the selected filter';
+      chartsGrid.appendChild(empty);
+      return;
+    }
+
     // "All" card first: the portfolio's running value since the first investment.
     const allPoints: DailyPoint[] = totalInvested ? buildDailySeries(txns, navs) : [];
     chartsGrid.append(txnCard('', '—', totalInvested, allPoints, true), ...cards);
@@ -331,6 +349,7 @@ export function initTransactions(host: HTMLElement): () => void {
       table.appendChild(head);
 
       const body = document.createElement('tbody');
+      if (!rows.length) continue;
       for (const [date, nav] of rows) {
         const tr = document.createElement('tr');
         const dateCell = document.createElement('td');
