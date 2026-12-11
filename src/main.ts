@@ -84,3 +84,14 @@ void startFirebase();
 // this one (an immediate start leaves their x-data uninitialized). A
 // microtask queued here runs once every module body has completed.
 queueMicrotask(() => ensureAlpine());
+
+// Offline support: the service worker caches the app shell and NAV data.
+// Dev serves unbundled modules, so it stays out of the way there.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker
+      .register(new URL('sw.js', document.baseURI), { updateViaCache: 'none' })
+      .then((registration) => registration.update())
+      .catch((error: unknown) => console.error('service worker registration failed', error));
+  });
+}

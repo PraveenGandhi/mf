@@ -10,7 +10,13 @@ import {
   type Auth,
   type User,
 } from 'firebase/auth';
-import { connectFirestoreEmulator, getFirestore, type Firestore } from 'firebase/firestore';
+import {
+  connectFirestoreEmulator,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  type Firestore,
+} from 'firebase/firestore';
 import { loadFirebaseConfig, type FirebaseWebConfig } from './config';
 import { Alpine } from './alpine';
 
@@ -109,7 +115,11 @@ export async function startFirebase(): Promise<void> {
 
   const app: FirebaseApp = getApps()[0] ?? initializeApp(config);
   auth = getAuth(app);
-  db = getFirestore(app);
+  // Persistent IndexedDB cache: transactions (and their charts) stay
+  // available offline and across reloads.
+  db = initializeFirestore(app, {
+    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+  });
 
   // App Check: requests without a valid reCAPTCHA token from this app are
   // rejected by Firestore once enforcement is switched on in the console.

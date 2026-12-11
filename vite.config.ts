@@ -1,6 +1,22 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * Public files are copied verbatim, but the service worker needs a distinct
+ * cache name per deploy so devices pick up new hashed assets instead of
+ * serving yesterday's shell against today's files.
+ */
+function swBuildId(): Plugin {
+  return {
+    name: 'sw-build-id',
+    apply: 'build',
+    closeBundle() {
+      const file = resolve('dist/sw.js');
+      writeFileSync(file, readFileSync(file, 'utf8').replace('__BUILD_ID__', Date.now().toString(36)));
+    },
+  };
+}
 
 /**
  * `{{> name }}` in any .html file is replaced with partials/<name>.html at
@@ -45,7 +61,7 @@ export default defineConfig({
       },
     },
   },
-  plugins: [htmlPartials()],
+  plugins: [htmlPartials(), swBuildId()],
 });
 
 // Vitest reads the same config.
