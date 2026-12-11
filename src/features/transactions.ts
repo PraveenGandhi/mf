@@ -89,10 +89,12 @@ function pctOf(points: DailyPoint[]): number {
 export function initTransactions(host: HTMLElement): () => void {
   const tbodyEl = host.querySelector<HTMLElement>('#txn-list-body');
   const chartsEl = host.querySelector<HTMLElement>('#txn-charts');
+  const navsEl = host.querySelector<HTMLElement>('#txn-navs');
   const sub = host.querySelector<HTMLElement>('#transactions-sub');
   if (!tbodyEl || !chartsEl) return () => {};
   const tbody: HTMLElement = tbodyEl;
   const chartsGrid: HTMLElement = chartsEl;
+  const navsGrid: HTMLElement | null = navsEl;
 
   let stopped = false;
   let sortKey: SortKey = 'date';
@@ -293,6 +295,58 @@ export function initTransactions(host: HTMLElement): () => void {
     chartsGrid.append(txnCard('', '—', totalInvested, allPoints, true), ...cards);
   }
 
+  /** One card per fund: the latest 10 NAV rows, horizontally arranged. */
+  function renderNavs(navs: Record<string, Record<string, number>>): void {
+    if (!navsGrid) return;
+    navsGrid.replaceChildren();
+    const equity = schemesStore().list.filter((s) => s.typeId === 1).sort((a, b) => a.id - b.id);
+    const hybrid = schemesStore().list.filter((s) => s.typeId !== 1).sort((a, b) => a.id - b.id);
+    for (const scheme of [...equity, ...hybrid]) {
+      const rows = Object.entries(navs[String(scheme.id)] ?? {})
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .slice(0, 10);
+      if (!rows.length) continue;
+
+      const card = document.createElement('article');
+      card.className = 'card nav-card';
+      const title = document.createElement('div');
+      title.className = 'card-title small';
+      title.textContent = scheme.name;
+      card.appendChild(title);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap nav-wrap';
+      const table = document.createElement('table');
+      table.className = 'table nav-table';
+      const head = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      for (const [text, cls] of [['Date', ''], ['NAV', 'num']] as const) {
+        const th = document.createElement('th');
+        if (cls) th.className = cls;
+        th.textContent = text;
+        headRow.appendChild(th);
+      }
+      head.appendChild(headRow);
+      table.appendChild(head);
+
+      const body = document.createElement('tbody');
+      for (const [date, nav] of rows) {
+        const tr = document.createElement('tr');
+        const dateCell = document.createElement('td');
+        dateCell.textContent = date;
+        const navCell = document.createElement('td');
+        navCell.className = 'num';
+        navCell.textContent = nav.toFixed(4);
+        tr.append(dateCell, navCell);
+        body.appendChild(tr);
+      }
+      table.appendChild(body);
+      wrap.appendChild(table);
+      card.appendChild(wrap);
+      navsGrid.appendChild(card);
+    }
+  }
+
   function render(): void {
     const filter = filterStore();
     const txns = chartTxns(filterTxns(txnsStore().list, filter), schemesStore().list);
@@ -305,6 +359,7 @@ export function initTransactions(host: HTMLElement): () => void {
 
     renderList(txns, navs);
     renderCharts(txns, navs);
+    renderNavs(navs);
   }
 
   const stop = Alpine.effect(() => {
@@ -321,6 +376,7 @@ export function initTransactions(host: HTMLElement): () => void {
     stop();
     tbody.replaceChildren();
     chartsGrid.replaceChildren();
+    navsGrid?.replaceChildren();
   };
 }
 

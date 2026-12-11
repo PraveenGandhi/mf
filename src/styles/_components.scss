@@ -703,3 +703,37 @@ body .flatpickr-calendar .flatpickr-day.nextMonthDay {
 body .flatpickr-calendar .numInputWrapper:hover {
   background: var(--surface-2);
 }
+
+/* Latest-NAV cards on the transactions NAVs tab. */
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nav-wrap {
+  border: none;
+  background: none;
+}
+
+.nav-table {
+  width: 100%;
+  font-size: 13px;
+
+  th {
+    position: static;
+    padding: 6px 8px;
+    background: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 6px 8px;
+    border-top: none;
+  }
+
+  tbody tr:hover {
+    background: var(--surface-2);
+  }
+}
