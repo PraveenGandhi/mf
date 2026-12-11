@@ -299,8 +299,9 @@ export function initTransactions(host: HTMLElement): () => void {
   function renderNavs(navs: Record<string, Record<string, number>>): void {
     if (!navsGrid) return;
     navsGrid.replaceChildren();
-    const equity = schemesStore().list.filter((s) => s.typeId === 1).sort((a, b) => a.id - b.id);
-    const hybrid = schemesStore().list.filter((s) => s.typeId !== 1).sort((a, b) => a.id - b.id);
+    const active = schemesStore().list.filter((s) => !s.isSwitched);
+    const equity = active.filter((s) => s.typeId === 1).sort((a, b) => a.id - b.id);
+    const hybrid = active.filter((s) => s.typeId !== 1).sort((a, b) => a.id - b.id);
     for (const scheme of [...equity, ...hybrid]) {
       const rows = Object.entries(navs[String(scheme.id)] ?? {})
         .sort((a, b) => b[0].localeCompare(a[0]))
