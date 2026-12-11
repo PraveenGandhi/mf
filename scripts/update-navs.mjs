@@ -12,12 +12,13 @@ const API = 'https://api.mfapi.in/mf';
 const CSV = 'public/data/navs.csv';
 
 /**
- * First transaction date (first investment). NAVs before it are never read by
- * the app — charts and XIRR start at the earliest transaction — so older rows
- * are pruned instead of shipped, and mfapi history before it is ignored.
- * Override with NAV_START if a backdated transaction is ever added.
+ * Per-fund first purchase date, kept in schemes.json (`startDate`, sourced
+ * from the Go database's earliest transaction per scheme). NAVs before a
+ * fund's first purchase are never read by the app, so they are pruned instead
+ * of shipped and mfapi history before them is ignored. NAV_START overrides the
+ * fallback for funds without a recorded start.
  */
-const START = process.env.NAV_START ?? '2022-09-01';
+const FALLBACK_START = process.env.NAV_START ?? '2022-09-01';
 
 function isoDate(mfapiDate) {
   const [d, m, y] = mfapiDate.split('-');
@@ -28,8 +29,17 @@ async function main() {
   const schemes = JSON.parse(await readFile('public/data/schemes.json', 'utf8'));
   const active = schemes.filter((s) => s.mfId != null);
 
+  /** Each fund only needs NAVs from its first purchase onward. */
+  const startOf = (schemeId) => {
+    const scheme = schemes.find((s) => String(s.id) === String(schemeId));
+    return scheme?.startDate ?? FALLBACK_START;
+  };
+
   const [header, ...allRows] = (await readFile(CSV, 'utf8')).split('\n').filter(Boolean);
-  const kept = allRows.filter((line) => line.split(',')[1] >= START);
+  const kept = allRows.filter((line) => {
+    const [scheme, date] = line.split(',');
+    return date >= startOf(scheme);
+  });
   const pruned = allRows.length - kept.length;
   const existing = new Set();
   for (const line of kept) {
@@ -42,22 +52,26 @@ async function main() {
     const res = await fetch(`${API}/${scheme.mfId}`);
     if (!res.ok) throw new Error(`mfapi ${scheme.mfId}: HTTP ${res.status}`);
     const payload = await res.json();
+    const start = startOf(scheme.id);
     for (const row of payload.data ?? []) {
       const date = isoDate(row.date);
-      if (date < START) continue;
-      if (!existing.has(`${scheme.id}|${date}`)) {
-        additions.push(`${scheme.id},${date},${Number(row.nav)}`);
-      }
+      if (date < start) continue;
+      const key = `${scheme.id}|${date}`;
+      // The set is checked and filled in the same pass, so an API response
+      // with a repeated day still lands in the file exactly once.
+      if (existing.has(key)) continue;
+      existing.add(key);
+      additions.push(`${scheme.id},${date},${Number(row.nav)}`);
     }
   }
 
   additions.sort();
   if (!additions.length && !pruned) {
-    console.log(`navs.csv already up to date (${kept.length} rows from ${START})`);
+    console.log(`navs.csv already up to date (${kept.length} rows)`);
     return;
   }
   await writeFile(CSV, `${[header, ...kept, ...additions].join('\n')}\n`);
-  console.log(`appended ${additions.length} rows, pruned ${pruned} rows before ${START}, kept ${kept.length + additions.length}`);
+  console.log(`appended ${additions.length} rows, pruned ${pruned} rows before each fund's start, kept ${kept.length + additions.length}`);
 }
 
 main().catch((err) => {
