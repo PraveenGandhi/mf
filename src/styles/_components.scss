@@ -754,3 +754,22 @@ body .flatpickr-calendar .numInputWrapper:hover {
 .empty {
   width: 100%;
 }
+
+/* Statistics: allocation chart beside the period table on desktop. */
+.stats-split {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .stats-split {
+    grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.table-hug {
+  width: fit-content;
+  max-width: 100%;
+}

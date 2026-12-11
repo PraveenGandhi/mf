@@ -56,15 +56,31 @@
             <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
           </div>
         </section>
-        <h2 class="section-title">Allocation</h2>
-        <div class="cards charts">
+        <div class="stats-split">
           <article class="card">
             <div class="card-head"><span class="card-title">Current value by fund</span></div>
             <div class="chart chart-card" id="stats-allocation"></div>
           </article>
+          <article class="card">
+            <div class="card-head"><span class="card-title">By period</span></div>
+            <div class="table-wrap table-hug">
+              <table class="table" id="stats-periods">
+                <thead>
+                  <tr>
+                    <th>Window</th>
+                    <th class="num">Start value</th>
+                    <th class="num">Net invested</th>
+                    <th class="num">Profit / loss</th>
+                    <th class="num">Return %</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-periods-body"></tbody>
+              </table>
+            </div>
+          </article>
         </div>
         <h2 class="section-title">By fund</h2>
-        <div class="table-wrap">
+        <div class="table-wrap table-hug">
           <table class="table" id="stats-funds">
             <thead>
               <tr>
@@ -80,21 +96,6 @@
               </tr>
             </thead>
             <tbody id="stats-funds-body"></tbody>
-          </table>
-        </div>
-        <h2 class="section-title">By period</h2>
-        <div class="table-wrap">
-          <table class="table" id="stats-periods">
-            <thead>
-              <tr>
-                <th>Window</th>
-                <th class="num">Start value</th>
-                <th class="num">Net invested</th>
-                <th class="num">Profit / loss</th>
-                <th class="num">Return %</th>
-              </tr>
-            </thead>
-            <tbody id="stats-periods-body"></tbody>
           </table>
         </div>
       </div>
