@@ -3,11 +3,18 @@ name: Update NAV data
 # NAV history grows daily: fetch new values for every fund and append them to
 # public/data/navs.csv, then commit. Manual dispatch exists for catch-ups.
 on:
+  # GitHub's cron is best-effort: ticks can be delayed or dropped, so several
+  # are spread across the day. The job is idempotent and backfills missing
+  # days, so a dropped tick costs hours of freshness, never data.
   schedule:
     # 03:00 IST Tue-Sat: after AMFI settles the previous day's NAVs.
     - cron: '30 21 * * 1-5'
+    # 09:00 IST Mon-Fri.
+    - cron: '30 3 * * 1-5'
     # 13:00 IST Mon-Fri: catches funds that publish only around noon.
     - cron: '30 7 * * 1-5'
+    # 19:00 IST Mon-Fri: evening catch-up.
+    - cron: '30 13 * * 1-5'
   workflow_dispatch:
 
 permissions:
