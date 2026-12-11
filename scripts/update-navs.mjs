@@ -11,6 +11,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 const API = 'https://api.mfapi.in/mf';
 const CSV = 'public/data/navs.csv';
 
+/**
+ * First transaction date (first investment). NAVs before it are never read by
+ * the app — charts and XIRR start at the earliest transaction — so older rows
+ * are pruned instead of shipped, and mfapi history before it is ignored.
+ * Override with NAV_START if a backdated transaction is ever added.
+ */
+const START = process.env.NAV_START ?? '2022-09-01';
+
 function isoDate(mfapiDate) {
   const [d, m, y] = mfapiDate.split('-');
   return `${y}-${m}-${d}`;
@@ -20,9 +28,11 @@ async function main() {
   const schemes = JSON.parse(await readFile('public/data/schemes.json', 'utf8'));
   const active = schemes.filter((s) => s.mfId != null);
 
-  const lines = (await readFile(CSV, 'utf8')).split('\n').filter(Boolean);
+  const [header, ...allRows] = (await readFile(CSV, 'utf8')).split('\n').filter(Boolean);
+  const kept = allRows.filter((line) => line.split(',')[1] >= START);
+  const pruned = allRows.length - kept.length;
   const existing = new Set();
-  for (const line of lines.slice(1)) {
+  for (const line of kept) {
     const [scheme, date] = line.split(',');
     existing.add(`${scheme}|${date}`);
   }
@@ -34,6 +44,7 @@ async function main() {
     const payload = await res.json();
     for (const row of payload.data ?? []) {
       const date = isoDate(row.date);
+      if (date < START) continue;
       if (!existing.has(`${scheme.id}|${date}`)) {
         additions.push(`${scheme.id},${date},${Number(row.nav)}`);
       }
@@ -41,12 +52,12 @@ async function main() {
   }
 
   additions.sort();
-  if (!additions.length) {
-    console.log('navs.csv already up to date');
+  if (!additions.length && !pruned) {
+    console.log(`navs.csv already up to date (${kept.length} rows from ${START})`);
     return;
   }
-  await writeFile(CSV, `${[...lines, ...additions].join('\n')}\n`);
-  console.log(`appended ${additions.length} NAV rows`);
+  await writeFile(CSV, `${[header, ...kept, ...additions].join('\n')}\n`);
+  console.log(`appended ${additions.length} rows, pruned ${pruned} rows before ${START}, kept ${kept.length + additions.length}`);
 }
 
 main().catch((err) => {
