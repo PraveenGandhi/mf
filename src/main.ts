@@ -29,6 +29,15 @@ function configureUnpoly(): void {
   });
   up.on('up:layer:closed', syncPath);
 
+  up.on('up:link:follow', () => {
+    (Alpine.store('ui') as unknown as { navigating: boolean }).navigating = true;
+  });
+  for (const event of ['up:fragment:inserted', 'up:fragment:aborted', 'up:error']) {
+    up.on(event, () => {
+      (Alpine.store('ui') as unknown as { navigating: boolean }).navigating = false;
+    });
+  }
+
   // Nothing loads through Unpoly while signed out (static files are public;
   // the gate below handles the visible redirect).
   up.on('up:link:follow', (event) => {
@@ -87,6 +96,20 @@ queueMicrotask(() => ensureAlpine());
 
 // Offline support: the service worker caches the app shell and NAV data.
 // Dev serves unbundled modules, so it stays out of the way there.
+// One flag for the page-level progress bar: data still loading, a manual
+// refresh running, or an Unpoly navigation in flight. The login page has no
+// data to load, so it never shows the bar.
+Alpine.effect(() => {
+  const ui = Alpine.store('ui') as unknown as { loading: boolean; refreshing: boolean; navigating: boolean };
+  // Pages without a data view (login) never show the bar.
+  const expectsData = Boolean(document.querySelector('[data-view]'));
+  const txns = Alpine.store('txns') as { loaded: boolean } | undefined;
+  const navs = Alpine.store('navs') as { loaded: boolean } | undefined;
+  const schemes = Alpine.store('schemes') as { loaded: boolean } | undefined;
+  const dataReady = Boolean(txns?.loaded && navs?.loaded && schemes?.loaded);
+  ui.loading = ui.refreshing || ui.navigating || (expectsData && !dataReady);
+});
+
 // Manual data refresh from the topbar: re-fetch NAVs and schemes without a
 // full page reload (useful when the app runs from the PWA cache).
 const ui = Alpine.store('ui') as unknown as { refreshing: boolean; refresh(): Promise<void> };

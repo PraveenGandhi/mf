@@ -6,6 +6,10 @@ import { chartTxns, filterTxns, summary, xirr } from './calc/series';
 export interface UiStore {
   /** Current pathname; kept fresh across fragment swaps by the router glue. */
   path: string;
+  /** True while data loads, a refresh runs or a navigation is in flight. */
+  loading: boolean;
+  refreshing: boolean;
+  navigating: boolean;
   readonly isDashboard: boolean;
   totals(): { invested: number; running: number; profit: number; asOf: string | null };
   money(v: number | null): string;
@@ -26,6 +30,9 @@ export interface SessionStore {
 export function initStores(): void {
   Alpine.store('ui', {
     path: location.pathname,
+    loading: false,
+    refreshing: false,
+    navigating: false,
     get isDashboard() {
       const p = this.path;
       return p.endsWith('/') || p.endsWith('/index.html');
