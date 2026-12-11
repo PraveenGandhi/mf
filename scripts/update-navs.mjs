@@ -27,7 +27,13 @@ function isoDate(mfapiDate) {
 
 async function main() {
   const schemes = JSON.parse(await readFile('public/data/schemes.json', 'utf8'));
-  const active = schemes.filter((s) => s.mfId != null);
+  // Switched/inactive funds no longer feed charts or XIRR (views exclude
+  // them), so they are neither fetched nor kept in the file.
+  const active = schemes.filter((s) => s.mfId != null && !s.isSwitched);
+  const switched = schemes.filter((s) => s.mfId != null && s.isSwitched);
+  if (switched.length) {
+    console.log(`skipping switched funds (no API call, no rows): ${switched.map((s) => s.name).join(', ')}`);
+  }
 
   /** Each fund only needs NAVs from its first purchase onward. */
   const startOf = (schemeId) => {
@@ -38,6 +44,8 @@ async function main() {
   const [header, ...allRows] = (await readFile(CSV, 'utf8')).split('\n').filter(Boolean);
   const kept = allRows.filter((line) => {
     const [scheme, date] = line.split(',');
+    const known = schemes.find((s) => String(s.id) === String(scheme));
+    if (known?.isSwitched) return false;
     return date >= startOf(scheme);
   });
   const pruned = allRows.length - kept.length;
@@ -71,7 +79,7 @@ async function main() {
     return;
   }
   await writeFile(CSV, `${[header, ...kept, ...additions].join('\n')}\n`);
-  console.log(`appended ${additions.length} rows, pruned ${pruned} rows before each fund's start, kept ${kept.length + additions.length}`);
+  console.log(`appended ${additions.length} rows, pruned ${pruned} rows (pre-start or switched), kept ${kept.length + additions.length}`);
 }
 
 main().catch((err) => {
