@@ -10,6 +10,8 @@ const SHELL_FILES = [
   './transactions.html',
   './manage.html',
   './stats.html',
+  './simulation.html',
+  './stepup.html',
   './login.html',
   './manifest.webmanifest',
   './favicon.svg',

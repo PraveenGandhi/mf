@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIP simulation · MF App</title>
+  {{> theme-init }}
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0e7468">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MF App">
+  <script type="module" src="/src/pages/simulation.ts"></script>
+</head>
+<body data-page="simulation">
+  <div class="shell">
+    {{> topbar }}
+    {{> sidebar }}
+    <main id="main" data-view="simulation">
+      <div class="page-head">
+        <h1><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 19a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg> SIP simulation</h1>
+        <span class="page-sub">Actual transactions vs a continued SIP</span>
+      </div>
+      <div class="stack" x-cloak x-show="$store.auth.user">
+        <section class="card stats-section" id="sim-plan"></section>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Comparison</span></div>
+          <div class="table-wrap" id="sim-comparison"></div>
+        </section>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Growth: actual vs continued SIP</span></div>
+          <div class="chart" id="sim-chart"></div>
+        </section>
+
+        <details class="card stats-section sim-details">
+          <summary>Simulated transactions</summary>
+          <div class="table-wrap" id="sim-txns"></div>
+        </details>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

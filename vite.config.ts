@@ -49,6 +49,8 @@ export default defineConfig({
         transactions: resolve('transactions.html'),
         manage: resolve('manage.html'),
         stats: resolve('stats.html'),
+        simulation: resolve('simulation.html'),
+        stepup: resolve('stepup.html'),
         login: resolve('login.html'),
       },
       output: {

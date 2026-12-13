@@ -8,3 +8,5 @@ import './filters';
 import './transactions';
 import './manage';
 import './stats';
+import './simulation';
+import './stepup';
