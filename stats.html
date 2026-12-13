@@ -25,13 +25,26 @@
       </div>
       <div class="stack" x-cloak x-show="$store.auth.user">
         {{> filters }}
-        <section class="stats stats-meta">
-          <div class="stat">
+        <section class="stats stats-headline">
+          <div class="stat hero">
             <span class="stat-label">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
-              Transactions
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              Current value
             </span>
-            <span class="stat-value" x-text="$store.ui.txnCount()"></span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().running)"></span>
+            <span class="stat-sub" x-show="$store.ui.totals().asOf" x-text="'latest NAV ' + $store.ui.totals().asOf"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Invested</span>
+            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().invested)"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Profit / loss</span>
+            <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Money multiple</span>
+            <span class="stat-value" :class="$store.ui.totals().invested ? ($store.ui.totals().running >= $store.ui.totals().invested ? 'gain' : 'loss') : ''" x-text="$store.ui.totals().invested ? ($store.ui.totals().running / $store.ui.totals().invested).toFixed(2) + '×' : '—'"></span>
           </div>
           <div class="stat">
             <span class="stat-label">
@@ -40,23 +53,62 @@
             </span>
             <span class="stat-value" :class="$store.ui.xirrRate() != null ? ($store.ui.xirrRate() >= 0 ? 'gain' : 'loss') : ''" x-text="$store.ui.xirrRate() == null ? '—' : ($store.ui.xirrRate() * 100).toFixed(2) + '%'"></span>
           </div>
-        </section>
-        <section class="stats">
           <div class="stat">
-            <span class="stat-label">Invested</span>
-            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().invested)"></span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Current value</span>
-            <span class="stat-value" x-text="$store.ui.money($store.ui.totals().running)"></span>
-            <span class="stat-sub" x-show="$store.ui.totals().asOf" x-text="'latest NAV ' + $store.ui.totals().asOf"></span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Profit / loss</span>
-            <span class="stat-value" :class="$store.ui.totals().profit >= 0 ? 'gain' : 'loss'" x-text="$store.ui.money($store.ui.totals().profit)"></span>
+            <span class="stat-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+              Transactions
+            </span>
+            <span class="stat-value" x-text="$store.ui.txnCount()"></span>
           </div>
         </section>
-        <div class="stats-split">
+
+        <section class="stats stats-pulse stats-section" id="stats-pulse"></section>
+
+        <div class="stats-pair stats-section">
+          <section class="card callout">
+            <div class="card-head"><span class="card-title">Concentration</span></div>
+            <div id="stats-concentration"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><span class="card-title">Asset mix</span></div>
+            <div id="stats-asset-mix"></div>
+          </section>
+        </div>
+
+        <h2 class="section-title">Best / worst transactions</h2>
+        <div class="stats-pair stats-section">
+          <article class="card perf-card best" id="stats-best-txn"></article>
+          <article class="card perf-card worst" id="stats-worst-txn"></article>
+        </div>
+
+        <h2 class="section-title">Best / worst funds</h2>
+        <div class="stats-pair stats-section">
+          <article class="card perf-card best" id="stats-best"></article>
+          <article class="card perf-card worst" id="stats-worst"></article>
+        </div>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Contributions vs returns</span></div>
+          <div class="chart" id="stats-contributions"></div>
+        </section>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Portfolio risk</span><span class="stat-sub">time-weighted</span></div>
+          <div id="stats-risk"></div>
+          <div class="chart" id="stats-drawdown"></div>
+        </section>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Monthly returns</span></div>
+          <div class="heatmap-wrap" id="stats-heatmap"></div>
+        </section>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Fund overlap</span></div>
+          <div id="stats-overlap"></div>
+        </section>
+
+        <div class="stats-split stats-section">
           <article class="card">
             <div class="card-head"><span class="card-title">Current value by fund</span></div>
             <div class="chart chart-card" id="stats-allocation"></div>
@@ -67,11 +119,12 @@
               <table class="table" id="stats-periods">
                 <thead>
                   <tr>
-                    <th>Window</th>
-                    <th class="num">Start value</th>
-                    <th class="num">Net invested</th>
-                    <th class="num">Profit / loss</th>
-                    <th class="num">Return %</th>
+                    <th data-sort="label" class="sortable">Window</th>
+                    <th data-sort="startValue" class="sortable num">Start value</th>
+                    <th data-sort="netInvested" class="sortable num">Net invested</th>
+                    <th data-sort="profit" class="sortable num">Profit / loss</th>
+                    <th data-sort="returnPct" class="sortable num">Return %</th>
+                    <th data-sort="xirrRate" class="sortable num">XIRR</th>
                   </tr>
                 </thead>
                 <tbody id="stats-periods-body"></tbody>
@@ -79,25 +132,42 @@
             </div>
           </div>
         </div>
+
         <h2 class="section-title">By fund</h2>
         <div class="table-wrap table-hug">
           <table class="table" id="stats-funds">
             <thead>
               <tr>
-                <th>Fund</th>
-                <th class="num">First buy</th>
-                <th class="num">Days</th>
-                <th class="num">Invested</th>
-                <th class="num">Current</th>
-                <th class="num">Profit / loss</th>
-                <th class="num">P/L %</th>
-                <th class="num">XIRR</th>
-                <th class="num">1d NAV</th>
+                <th data-sort="scheme" class="sortable">Fund</th>
+                <th data-sort="firstBuy" class="sortable num">First buy</th>
+                <th data-sort="days" class="sortable num">Days</th>
+                <th data-sort="invested" class="sortable num">Invested</th>
+                <th data-sort="current" class="sortable num">Current</th>
+                <th data-sort="profit" class="sortable num">Profit / loss</th>
+                <th data-sort="returnPct" class="sortable num">P/L %</th>
+                <th data-sort="xirrRate" class="sortable num">XIRR</th>
+                <th data-sort="timingEffect" class="sortable num">Timing</th>
+                <th data-sort="trailing1y" class="sortable num">1Y</th>
+                <th data-sort="trailing3y" class="sortable num">3Y</th>
+                <th data-sort="trailing5y" class="sortable num">5Y</th>
+                <th data-sort="dayChangePct" class="sortable num">1d NAV</th>
+                <th data-sort="avgCost" class="sortable num">Avg cost</th>
+                <th data-sort="moneyMultiple" class="sortable num">Money ×</th>
               </tr>
             </thead>
             <tbody id="stats-funds-body"></tbody>
           </table>
         </div>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Rolling returns</span></div>
+          <div class="table-wrap" id="stats-rolling"></div>
+        </section>
+
+        <section class="card stats-section">
+          <div class="card-head"><span class="card-title">Fund quality</span><span class="stat-sub">latest disclosure</span></div>
+          <div class="table-wrap" id="stats-fund-quality"></div>
+        </section>
       </div>
     </main>
   </div>
