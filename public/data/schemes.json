@@ -2,6 +2,8 @@
   {
     "id": 1,
     "name": "Axis Growth Opportunities Fund - Gr",
+    "amc": "Axis Mutual Fund",
+    "category": "Flexi Cap",
     "typeId": 1,
     "mfId": 145112,
     "isSwitched": false,
@@ -10,6 +12,8 @@
   {
     "id": 2,
     "name": "Canara Robeco Equity Hybrid Fund - Gr",
+    "amc": "Canara Robeco Mutual Fund",
+    "category": "Aggressive Hybrid",
     "typeId": 2,
     "mfId": 106166,
     "isSwitched": false,
@@ -18,6 +22,8 @@
   {
     "id": 3,
     "name": "Canara Robeco Small Cap Fund - Gr",
+    "amc": "Canara Robeco Mutual Fund",
+    "category": "Small Cap",
     "typeId": 1,
     "mfId": 146127,
     "isSwitched": false,
@@ -26,6 +32,8 @@
   {
     "id": 4,
     "name": "DSP Equity & Bond Fund - Gr",
+    "amc": "DSP Mutual Fund",
+    "category": "Aggressive Hybrid",
     "typeId": 2,
     "mfId": 100081,
     "isSwitched": true,
@@ -34,6 +42,8 @@
   {
     "id": 5,
     "name": "Motilal Oswal Midcap Fund - Gr",
+    "amc": "Motilal Oswal Mutual Fund",
+    "category": "Midcap",
     "typeId": 1,
     "mfId": 127039,
     "isSwitched": false,
@@ -42,6 +52,8 @@
   {
     "id": 6,
     "name": "PGIM India Flexi Cap Fund - Gr",
+    "amc": "PGIM India Mutual Fund",
+    "category": "Flexi Cap",
     "typeId": 1,
     "mfId": 133836,
     "isSwitched": true,
@@ -50,6 +62,8 @@
   {
     "id": 7,
     "name": "Quant Absolute Fund - Gr",
+    "amc": "Quant Mutual Fund",
+    "category": "Aggressive Hybrid",
     "typeId": 2,
     "mfId": 101070,
     "isSwitched": true,
@@ -58,6 +72,8 @@
   {
     "id": 8,
     "name": "SBI Equity Hybrid Fund - Gr",
+    "amc": "SBI Mutual Fund",
+    "category": "Aggressive Hybrid",
     "typeId": 2,
     "mfId": 102885,
     "isSwitched": false,
@@ -66,6 +82,8 @@
   {
     "id": 9,
     "name": "Tata Digital India Fund - Gr",
+    "amc": "Tata Mutual Fund",
+    "category": "Sectoral - Technology",
     "typeId": 1,
     "mfId": 135797,
     "isSwitched": false,
@@ -74,6 +92,8 @@
   {
     "id": 10,
     "name": "Kotak Infrastructure & Economic Reform Fund - Gr",
+    "amc": "Kotak Mahindra Mutual Fund",
+    "category": "Sectoral - Infrastructure",
     "typeId": 1,
     "mfId": 133796,
     "isSwitched": false,
@@ -82,6 +102,8 @@
   {
     "id": 11,
     "name": "Axis Focused 25 Fund - Gr",
+    "amc": "Axis Mutual Fund",
+    "category": "Focused",
     "typeId": 1,
     "mfId": 117560,
     "isSwitched": false,
@@ -90,6 +112,8 @@
   {
     "id": 12,
     "name": "Tata Nifty Capital Markets Index Fund - Gr",
+    "amc": "Tata Mutual Fund",
+    "category": "Index - Sectoral",
     "typeId": 1,
     "mfId": 152954,
     "isSwitched": false,

@@ -1,0 +1,1607 @@
+{
+  "generatedAt": "2026-12-13T04:21:27.551Z",
+  "schemes": {
+    "1": {
+      "mfId": 145112,
+      "mfapi": {
+        "fundHouse": "Axis Mutual Fund",
+        "category": "Equity Schemes - Large & Mid Cap Fund"
+      },
+      "ter": {
+        "latest": 1.83,
+        "date": "2026-12-10",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY LARGEMIDCAP 250",
+        "category": "Equity Scheme - Large & Mid Cap Fund",
+        "asOf": "2026-12-10",
+        "1Y": {
+          "trailingCagr": 11.29,
+          "alpha": 5.24,
+          "beta": 0.94,
+          "upsideCapture": 113.26,
+          "downsideCapture": 91.66,
+          "sharpe": 0.22,
+          "sortino": 0.33,
+          "volatility": 19.85,
+          "maxDrawdown": -12.47
+        },
+        "3Y": {
+          "trailingCagr": 13.62,
+          "alpha": 2.26,
+          "beta": 0.87,
+          "upsideCapture": 98.54,
+          "downsideCapture": 88.43,
+          "sharpe": 0.58,
+          "sortino": 0.85,
+          "volatility": 14.94,
+          "maxDrawdown": -17.67
+        },
+        "5Y": {
+          "trailingCagr": 11.1,
+          "alpha": -0.84,
+          "beta": 0.92,
+          "upsideCapture": 94.2,
+          "downsideCapture": 98.86,
+          "sharpe": 0.43,
+          "sortino": 0.65,
+          "volatility": 15.34,
+          "maxDrawdown": -21.4
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 101,
+        "sectors": [
+          {
+            "industry": "Banks",
+            "pct": 15.81
+          },
+          {
+            "industry": "Pharmaceuticals & Biotechnology",
+            "pct": 7.22
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 7.2
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 7.19
+          },
+          {
+            "industry": "Retailing",
+            "pct": 5.97
+          },
+          {
+            "industry": "Finance",
+            "pct": 4.92
+          },
+          {
+            "industry": "IT - Software",
+            "pct": 4.1
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 3.82
+          },
+          {
+            "industry": "Automobiles",
+            "pct": 3.68
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 3.21
+          },
+          {
+            "industry": "Beverages",
+            "pct": 3.09
+          },
+          {
+            "industry": "Chemicals & Petrochemicals",
+            "pct": 2.91
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 2.33
+          },
+          {
+            "industry": "Petroleum Products",
+            "pct": 2.16
+          },
+          {
+            "industry": "Capital Markets",
+            "pct": 1.91
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 1.8
+          },
+          {
+            "industry": "Leisure Services",
+            "pct": 1.75
+          },
+          {
+            "industry": "Construction",
+            "pct": 1.74
+          },
+          {
+            "industry": "Semiconductors",
+            "pct": 1.26
+          },
+          {
+            "industry": "Realty",
+            "pct": 1.19
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 0.97
+          },
+          {
+            "industry": "Textiles & Apparels",
+            "pct": 0.87
+          },
+          {
+            "industry": "Cement & Cement Products",
+            "pct": 0.84
+          },
+          {
+            "industry": "Interactive Media & Services",
+            "pct": 0.69
+          },
+          {
+            "industry": "Financial Technology (Fintech)",
+            "pct": 0.66
+          },
+          {
+            "industry": "Aerospace & Defense",
+            "pct": 0.6
+          },
+          {
+            "industry": "Fertilizers & Agrochemicals",
+            "pct": 0.6
+          },
+          {
+            "industry": "Power",
+            "pct": 0.51
+          },
+          {
+            "industry": "Pharmaceuticals",
+            "pct": 0.46
+          },
+          {
+            "industry": "Agricultural Food & other Products",
+            "pct": 0.45
+          },
+          {
+            "industry": "Apparel Retail",
+            "pct": 0.41
+          },
+          {
+            "industry": "Transaction & Payment Processing Services",
+            "pct": 0.38
+          },
+          {
+            "industry": "Systems Software",
+            "pct": 0.34
+          },
+          {
+            "industry": "Industrial Machinery & Supplies & Components",
+            "pct": 0.28
+          },
+          {
+            "industry": "Soft Drinks & Non-alcoholic Beverages",
+            "pct": 0.2
+          },
+          {
+            "industry": "Industrial Manufacturing",
+            "pct": 0.15
+          },
+          {
+            "industry": "Communications Equipment",
+            "pct": 0.14
+          },
+          {
+            "industry": "Semiconductor Materials & Equipment",
+            "pct": 0.12
+          }
+        ]
+      }
+    },
+    "2": {
+      "mfId": 106166,
+      "mfapi": {
+        "fundHouse": "Canara Robeco Mutual Fund",
+        "category": "Hybrid Schemes - Aggressive Hybrid Fund"
+      },
+      "ter": {
+        "latest": 1.79,
+        "date": "2026-12-13",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Hybrid Scheme - Aggressive Hybrid Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 5.75,
+          "alpha": 1.36,
+          "beta": 0.78,
+          "upsideCapture": 86.7,
+          "downsideCapture": 75.07,
+          "sharpe": 0.03,
+          "sortino": 0.05,
+          "volatility": 16.16,
+          "maxDrawdown": -10.59
+        },
+        "3Y": {
+          "trailingCagr": 9.8,
+          "alpha": 0.47,
+          "beta": 0.75,
+          "upsideCapture": 80.97,
+          "downsideCapture": 72.04,
+          "sharpe": 0.44,
+          "sortino": 0.66,
+          "volatility": 12.26,
+          "maxDrawdown": -13.32
+        },
+        "5Y": {
+          "trailingCagr": 9.49,
+          "alpha": -0.34,
+          "beta": 0.73,
+          "upsideCapture": 76.26,
+          "downsideCapture": 70.07,
+          "sharpe": 0.39,
+          "sortino": 0.6,
+          "volatility": 11.28,
+          "maxDrawdown": -14.6
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 135,
+        "sectors": [
+          {
+            "industry": "Banks",
+            "pct": 18.23
+          },
+          {
+            "industry": "Pharmaceuticals & Biotechnology",
+            "pct": 5.25
+          },
+          {
+            "industry": "Finance",
+            "pct": 5.2
+          },
+          {
+            "industry": "Retailing",
+            "pct": 4.79
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 4.53
+          },
+          {
+            "industry": "Automobiles",
+            "pct": 3.9
+          },
+          {
+            "industry": "IT - Software",
+            "pct": 3.73
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 3.41
+          },
+          {
+            "industry": "Petroleum Products",
+            "pct": 2.8
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 2.03
+          },
+          {
+            "industry": "Power",
+            "pct": 1.95
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 1.93
+          },
+          {
+            "industry": "Construction",
+            "pct": 1.86
+          },
+          {
+            "industry": "Leisure Services",
+            "pct": 1.85
+          },
+          {
+            "industry": "Capital Markets",
+            "pct": 1.79
+          },
+          {
+            "industry": "Beverages",
+            "pct": 1.66
+          },
+          {
+            "industry": "Aerospace & Defense",
+            "pct": 1.65
+          },
+          {
+            "industry": "Chemicals & Petrochemicals",
+            "pct": 1.45
+          },
+          {
+            "industry": "Insurance",
+            "pct": 1.44
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 1.17
+          },
+          {
+            "industry": "Consumable Fuels",
+            "pct": 1.07
+          },
+          {
+            "industry": "Cement & Cement Products",
+            "pct": 0.98
+          },
+          {
+            "industry": "Realty",
+            "pct": 0.97
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 0.97
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 0.81
+          },
+          {
+            "industry": "Entertainment",
+            "pct": 0.75
+          },
+          {
+            "industry": "Ferrous Metals",
+            "pct": 0.61
+          },
+          {
+            "industry": "Personal Products",
+            "pct": 0.51
+          },
+          {
+            "industry": "Food Products",
+            "pct": 0.47
+          },
+          {
+            "industry": "Commercial Services & Supplies",
+            "pct": 0.35
+          },
+          {
+            "industry": "Fertilizers & Agrochemicals",
+            "pct": 0.32
+          },
+          {
+            "industry": "Household Products",
+            "pct": 0.3
+          }
+        ]
+      }
+    },
+    "3": {
+      "mfId": 146127,
+      "mfapi": {
+        "fundHouse": "Canara Robeco Mutual Fund",
+        "category": "Equity Schemes - Small Cap Fund"
+      },
+      "ter": {
+        "latest": 1.88,
+        "date": "2026-12-13",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY SMALLCAP 250",
+        "category": "Equity Scheme - Small Cap Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 5.87,
+          "alpha": -3.19,
+          "beta": 0.89,
+          "upsideCapture": 89.26,
+          "downsideCapture": 99.02,
+          "sharpe": 0.03,
+          "sortino": 0.04,
+          "volatility": 21.11,
+          "maxDrawdown": -14.94
+        },
+        "3Y": {
+          "trailingCagr": 7.88,
+          "alpha": -1.71,
+          "beta": 0.83,
+          "upsideCapture": 81.75,
+          "downsideCapture": 84.06,
+          "sharpe": 0.23,
+          "sortino": 0.33,
+          "volatility": 18.39,
+          "maxDrawdown": -23.99
+        },
+        "5Y": {
+          "trailingCagr": 11.65,
+          "alpha": -0.43,
+          "beta": 0.8,
+          "upsideCapture": 80.02,
+          "downsideCapture": 76.57,
+          "sharpe": 0.45,
+          "sortino": 0.68,
+          "volatility": 16.93,
+          "maxDrawdown": -23.99
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 100,
+        "sectors": [
+          {
+            "industry": "Banks",
+            "pct": 9.59
+          },
+          {
+            "industry": "Pharmaceuticals & Biotechnology",
+            "pct": 8.49
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 8.05
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 7.19
+          },
+          {
+            "industry": "Leisure Services",
+            "pct": 5.64
+          },
+          {
+            "industry": "Finance",
+            "pct": 5.04
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 5.02
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 4.9
+          },
+          {
+            "industry": "Capital Markets",
+            "pct": 4.12
+          },
+          {
+            "industry": "Retailing",
+            "pct": 4.07
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 3.67
+          },
+          {
+            "industry": "IT - Services",
+            "pct": 3.49
+          },
+          {
+            "industry": "Commercial Services & Supplies",
+            "pct": 2.85
+          },
+          {
+            "industry": "Power",
+            "pct": 2.26
+          },
+          {
+            "industry": "Industrial Manufacturing",
+            "pct": 2.22
+          },
+          {
+            "industry": "Food Products",
+            "pct": 2.17
+          },
+          {
+            "industry": "Chemicals & Petrochemicals",
+            "pct": 2.02
+          },
+          {
+            "industry": "Realty",
+            "pct": 1.74
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 1.71
+          },
+          {
+            "industry": "Aerospace & Defense",
+            "pct": 1.45
+          },
+          {
+            "industry": "IT - Software",
+            "pct": 1.36
+          },
+          {
+            "industry": "Cement & Cement Products",
+            "pct": 1.3
+          },
+          {
+            "industry": "Beverages",
+            "pct": 1.15
+          },
+          {
+            "industry": "Telecom - Equipment & Accessories",
+            "pct": 1.06
+          },
+          {
+            "industry": "Household Products",
+            "pct": 0.83
+          },
+          {
+            "industry": "Construction",
+            "pct": 0.71
+          },
+          {
+            "industry": "Automobiles",
+            "pct": 0.64
+          },
+          {
+            "industry": "Fertilizers & Agrochemicals",
+            "pct": 0.49
+          }
+        ]
+      }
+    },
+    "4": {
+      "mfId": 100081,
+      "mfapi": {
+        "fundHouse": "DSP Mutual Fund",
+        "category": "Hybrid Scheme - Aggressive Hybrid Fund"
+      },
+      "ter": {
+        "latest": 1.84,
+        "date": "2026-12-11",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Hybrid Scheme - Aggressive Hybrid Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 1.66,
+          "alpha": -2.18,
+          "beta": 0.75,
+          "upsideCapture": 71.97,
+          "downsideCapture": 74.1,
+          "sharpe": -0.19,
+          "sortino": -0.27,
+          "volatility": 15.87,
+          "maxDrawdown": -11.51
+        },
+        "3Y": {
+          "trailingCagr": 9.34,
+          "alpha": 0.19,
+          "beta": 0.71,
+          "upsideCapture": 74.48,
+          "downsideCapture": 64.23,
+          "sharpe": 0.4,
+          "sortino": 0.64,
+          "volatility": 12.01,
+          "maxDrawdown": -11.51
+        },
+        "5Y": {
+          "trailingCagr": 9.15,
+          "alpha": -0.75,
+          "beta": 0.73,
+          "upsideCapture": 72.89,
+          "downsideCapture": 67.26,
+          "sharpe": 0.34,
+          "sortino": 0.54,
+          "volatility": 11.68,
+          "maxDrawdown": -17.05
+        }
+      }
+    },
+    "5": {
+      "mfId": 127039,
+      "mfapi": {
+        "fundHouse": "Motilal Oswal Mutual Fund",
+        "category": "Equity Scheme - Mid Cap Fund"
+      },
+      "ter": {
+        "latest": 1.62,
+        "date": "2026-12-11",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY MIDCAP 150",
+        "category": "Equity Scheme - Mid Cap Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 7.15,
+          "alpha": 0.4,
+          "beta": 1.01,
+          "upsideCapture": 116.23,
+          "downsideCapture": 117.95,
+          "sharpe": 0.01,
+          "sortino": 0.02,
+          "volatility": 24.5,
+          "maxDrawdown": -20.14
+        },
+        "3Y": {
+          "trailingCagr": 15.17,
+          "alpha": 3.11,
+          "beta": 0.99,
+          "upsideCapture": 106.53,
+          "downsideCapture": 98.15,
+          "sharpe": 0.55,
+          "sortino": 0.82,
+          "volatility": 21.2,
+          "maxDrawdown": -29.64
+        },
+        "5Y": {
+          "trailingCagr": 18.56,
+          "alpha": 3.93,
+          "beta": 0.93,
+          "upsideCapture": 99.5,
+          "downsideCapture": 83.25,
+          "sharpe": 0.73,
+          "sortino": 1.16,
+          "volatility": 18.97,
+          "maxDrawdown": -29.64
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 33,
+        "sectors": [
+          {
+            "industry": "IT - Software",
+            "pct": 11.59
+          },
+          {
+            "industry": "Retailing",
+            "pct": 11.07
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 10.21
+          },
+          {
+            "industry": "Financial Technology (Fintech)",
+            "pct": 10.18
+          },
+          {
+            "industry": "Finance",
+            "pct": 9.2
+          },
+          {
+            "industry": "Capital Markets",
+            "pct": 8.46
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 5.31
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 4.54
+          },
+          {
+            "industry": "Telecom - Equipment & Accessories",
+            "pct": 4.04
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 3.66
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 2.6
+          },
+          {
+            "industry": "Realty",
+            "pct": 2.29
+          },
+          {
+            "industry": "Banks",
+            "pct": 2.15
+          },
+          {
+            "industry": "Aerospace & Defense",
+            "pct": 1.92
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 1.74
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 1.24
+          },
+          {
+            "industry": "Metals & Minerals Trading",
+            "pct": 0.79
+          },
+          {
+            "industry": "Other Consumer Services",
+            "pct": 0.55
+          }
+        ]
+      }
+    },
+    "6": {
+      "mfId": 133836,
+      "mfapi": {
+        "fundHouse": "PGIM India Mutual Fund",
+        "category": "Equity Scheme - Flexi Cap Fund"
+      },
+      "ter": {
+        "latest": 2.08,
+        "date": "2026-12-12",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Equity Scheme - Flexi Cap Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 8.51,
+          "alpha": 3.54,
+          "beta": 0.98,
+          "upsideCapture": 113.29,
+          "downsideCapture": 98.53,
+          "sharpe": 0.12,
+          "sortino": 0.19,
+          "volatility": 20.36,
+          "maxDrawdown": -13.97
+        },
+        "3Y": {
+          "trailingCagr": 10.28,
+          "alpha": 0.03,
+          "beta": 0.95,
+          "upsideCapture": 94.35,
+          "downsideCapture": 92.16,
+          "sharpe": 0.39,
+          "sortino": 0.61,
+          "volatility": 15.81,
+          "maxDrawdown": -17.77
+        },
+        "5Y": {
+          "trailingCagr": 7.87,
+          "alpha": -2.39,
+          "beta": 0.94,
+          "upsideCapture": 90.04,
+          "downsideCapture": 100.69,
+          "sharpe": 0.25,
+          "sortino": 0.37,
+          "volatility": 14.86,
+          "maxDrawdown": -23.08
+        }
+      }
+    },
+    "7": {
+      "mfId": 101070,
+      "mfapi": {
+        "fundHouse": "quant Mutual Fund",
+        "category": "Hybrid Scheme - Aggressive Hybrid Fund"
+      },
+      "ter": {
+        "latest": 2.57,
+        "date": "2026-12-13",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Hybrid Scheme - Aggressive Hybrid Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 6.03,
+          "alpha": 3.22,
+          "beta": 0.75,
+          "upsideCapture": 75.8,
+          "downsideCapture": 55.8,
+          "sharpe": 0.14,
+          "sortino": 0.22,
+          "volatility": 17.85,
+          "maxDrawdown": -11.16
+        },
+        "3Y": {
+          "trailingCagr": 9.85,
+          "alpha": 1.15,
+          "beta": 0.8,
+          "upsideCapture": 85.03,
+          "downsideCapture": 74.42,
+          "sharpe": 0.44,
+          "sortino": 0.69,
+          "volatility": 14.65,
+          "maxDrawdown": -19.05
+        },
+        "5Y": {
+          "trailingCagr": 9.92,
+          "alpha": 0.81,
+          "beta": 0.81,
+          "upsideCapture": 86.13,
+          "downsideCapture": 78.03,
+          "sharpe": 0.44,
+          "sortino": 0.7,
+          "volatility": 13.83,
+          "maxDrawdown": -19.05
+        }
+      }
+    },
+    "8": {
+      "mfId": 102885,
+      "mfapi": {
+        "fundHouse": "SBI Mutual Fund",
+        "category": "Hybrid Schemes - Aggressive Hybrid Fund"
+      },
+      "ter": {
+        "latest": 1.38,
+        "date": "2026-12-10",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Hybrid Scheme - Aggressive Hybrid Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 6.03,
+          "alpha": 1.13,
+          "beta": 0.73,
+          "upsideCapture": 78.4,
+          "downsideCapture": 65.87,
+          "sharpe": 0.02,
+          "sortino": 0.04,
+          "volatility": 15.05,
+          "maxDrawdown": -10.02
+        },
+        "3Y": {
+          "trailingCagr": 11.4,
+          "alpha": 2.1,
+          "beta": 0.69,
+          "upsideCapture": 79.19,
+          "downsideCapture": 60.71,
+          "sharpe": 0.58,
+          "sortino": 0.93,
+          "volatility": 11.4,
+          "maxDrawdown": -10.02
+        },
+        "5Y": {
+          "trailingCagr": 9.95,
+          "alpha": 0.19,
+          "beta": 0.67,
+          "upsideCapture": 72.96,
+          "downsideCapture": 62.81,
+          "sharpe": 0.43,
+          "sortino": 0.68,
+          "volatility": 10.56,
+          "maxDrawdown": -11.81
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 116,
+        "sectors": [
+          {
+            "industry": "Banks",
+            "pct": 14.26
+          },
+          {
+            "industry": "Power",
+            "pct": 7.3
+          },
+          {
+            "industry": "IT - Software",
+            "pct": 5.97
+          },
+          {
+            "industry": "Retailing",
+            "pct": 5.5
+          },
+          {
+            "industry": "Finance",
+            "pct": 4.67
+          },
+          {
+            "industry": "Chemicals & Petrochemicals",
+            "pct": 3.88
+          },
+          {
+            "industry": "Pharmaceuticals & Biotechnology",
+            "pct": 3.57
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 2.78
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 2.62
+          },
+          {
+            "industry": "Insurance",
+            "pct": 2.56
+          },
+          {
+            "industry": "Construction",
+            "pct": 2.32
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 2.32
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 2.27
+          },
+          {
+            "industry": "Metals & Minerals Trading",
+            "pct": 2.24
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 2.04
+          },
+          {
+            "industry": "Petroleum Products",
+            "pct": 1.76
+          },
+          {
+            "industry": "Diversified FMCG",
+            "pct": 1.66
+          },
+          {
+            "industry": "Textiles & Apparels",
+            "pct": 1.27
+          },
+          {
+            "industry": "Realty",
+            "pct": 1.22
+          },
+          {
+            "industry": "Consumable Fuels",
+            "pct": 0.86
+          },
+          {
+            "industry": "Ferrous Metals",
+            "pct": 0.86
+          },
+          {
+            "industry": "Beverages",
+            "pct": 0.84
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 0.7
+          },
+          {
+            "industry": "Cement & Cement Products",
+            "pct": 0.69
+          },
+          {
+            "industry": "Personal Products",
+            "pct": 0.34
+          }
+        ]
+      }
+    },
+    "9": {
+      "mfId": 135797,
+      "mfapi": {
+        "fundHouse": "Tata Mutual Fund",
+        "category": "Equity Scheme - Sectoral/ Thematic"
+      },
+      "ter": {
+        "latest": 1.78,
+        "date": "2026-12-13",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Equity Scheme - Sectoral / Thematic",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": -10,
+          "alpha": -12.41,
+          "beta": 0.57,
+          "upsideCapture": -3.37,
+          "downsideCapture": 43.7,
+          "sharpe": -0.5,
+          "sortino": -0.6,
+          "volatility": 25.8,
+          "maxDrawdown": -25.76
+        },
+        "3Y": {
+          "trailingCagr": 3.92,
+          "alpha": -4.5,
+          "beta": 0.76,
+          "upsideCapture": 59.29,
+          "downsideCapture": 76.52,
+          "sharpe": 0.02,
+          "sortino": 0.03,
+          "volatility": 21.35,
+          "maxDrawdown": -34.34
+        },
+        "5Y": {
+          "trailingCagr": 2.75,
+          "alpha": -6.29,
+          "beta": 0.8,
+          "upsideCapture": 69.83,
+          "downsideCapture": 103.18,
+          "sharpe": -0.05,
+          "sortino": -0.07,
+          "volatility": 20.33,
+          "maxDrawdown": -34.34
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 54,
+        "sectors": [
+          {
+            "industry": "IT - Software",
+            "pct": 57.14
+          },
+          {
+            "industry": "Retailing",
+            "pct": 6.3
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 6.13
+          },
+          {
+            "industry": "IT - Services",
+            "pct": 5.02
+          },
+          {
+            "industry": "Financial Technology (Fintech)",
+            "pct": 3.69
+          },
+          {
+            "industry": "Commercial Services & Supplies",
+            "pct": 3.22
+          },
+          {
+            "industry": "Leisure Services",
+            "pct": 1.74
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 1.4
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 1.23
+          },
+          {
+            "industry": "Metals & Minerals Trading",
+            "pct": 0.99
+          },
+          {
+            "industry": "Capital Markets",
+            "pct": 0.93
+          },
+          {
+            "industry": "Power",
+            "pct": 0.88
+          },
+          {
+            "industry": "Automobiles",
+            "pct": 0.86
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 0.83
+          },
+          {
+            "industry": "Industrial Manufacturing",
+            "pct": 0.68
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 0.64
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 0.56
+          }
+        ]
+      }
+    },
+    "10": {
+      "mfId": 133796,
+      "mfapi": {
+        "fundHouse": "Kotak Mahindra Mutual Fund",
+        "category": "Equity Scheme - Sectoral/ Thematic"
+      },
+      "ter": {
+        "latest": 2.1113,
+        "date": "2026-12-09",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Equity Scheme - Sectoral / Thematic",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 8.29,
+          "alpha": 4.54,
+          "beta": 0.98,
+          "upsideCapture": 120.67,
+          "downsideCapture": 103.86,
+          "sharpe": 0.16,
+          "sortino": 0.24,
+          "volatility": 22.32,
+          "maxDrawdown": -13.27
+        },
+        "3Y": {
+          "trailingCagr": 12.16,
+          "alpha": 1.95,
+          "beta": 1.16,
+          "upsideCapture": 126.03,
+          "downsideCapture": 130.17,
+          "sharpe": 0.45,
+          "sortino": 0.65,
+          "volatility": 21.38,
+          "maxDrawdown": -28.15
+        },
+        "5Y": {
+          "trailingCagr": 16.16,
+          "alpha": 4.84,
+          "beta": 1.03,
+          "upsideCapture": 113.72,
+          "downsideCapture": 94.24,
+          "sharpe": 0.63,
+          "sortino": 0.96,
+          "volatility": 18.17,
+          "maxDrawdown": -28.15
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 52,
+        "sectors": [
+          {
+            "industry": "Construction",
+            "pct": 17.69
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 14.64
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 7.53
+          },
+          {
+            "industry": "Petroleum Products",
+            "pct": 7.48
+          },
+          {
+            "industry": "Auto Components",
+            "pct": 7.2
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 6.21
+          },
+          {
+            "industry": "Industrial Manufacturing",
+            "pct": 5.76
+          },
+          {
+            "industry": "Cement and Cement Products",
+            "pct": 5.45
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 5.27
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 4.86
+          },
+          {
+            "industry": "Agricultural, Commercial and Constr",
+            "pct": 4.16
+          },
+          {
+            "industry": "Chemicals and Petrochemicals",
+            "pct": 3.02
+          },
+          {
+            "industry": "Finance",
+            "pct": 2.66
+          },
+          {
+            "industry": "Realty",
+            "pct": 2.44
+          },
+          {
+            "industry": "Aerospace and Defense",
+            "pct": 1.96
+          },
+          {
+            "industry": "Oil",
+            "pct": 0.91
+          },
+          {
+            "industry": "Other Utilities",
+            "pct": 0.9
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 0.88
+          },
+          {
+            "industry": "Power",
+            "pct": 0.48
+          }
+        ]
+      }
+    },
+    "11": {
+      "mfId": 117560,
+      "mfapi": {
+        "fundHouse": "Axis Mutual Fund",
+        "category": "Equity Schemes - Focused Fund"
+      },
+      "ter": {
+        "latest": 1.86,
+        "date": "2026-12-10",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Equity Scheme - Focused Fund",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 8.81,
+          "alpha": 2.64,
+          "beta": 0.99,
+          "upsideCapture": 125.03,
+          "downsideCapture": 115.89,
+          "sharpe": 0.08,
+          "sortino": 0.11,
+          "volatility": 21.14,
+          "maxDrawdown": -14.87
+        },
+        "3Y": {
+          "trailingCagr": 10.11,
+          "alpha": -0.66,
+          "beta": 0.93,
+          "upsideCapture": 99.16,
+          "downsideCapture": 105.4,
+          "sharpe": 0.34,
+          "sortino": 0.49,
+          "volatility": 16.15,
+          "maxDrawdown": -19.28
+        },
+        "5Y": {
+          "trailingCagr": 4.95,
+          "alpha": -5.95,
+          "beta": 0.98,
+          "upsideCapture": 89.94,
+          "downsideCapture": 122.53,
+          "sharpe": 0.02,
+          "sortino": 0.03,
+          "volatility": 16.21,
+          "maxDrawdown": -25.21
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 30,
+        "sectors": [
+          {
+            "industry": "Banks",
+            "pct": 19.24
+          },
+          {
+            "industry": "Finance",
+            "pct": 10.3
+          },
+          {
+            "industry": "Automobiles",
+            "pct": 9.92
+          },
+          {
+            "industry": "Retailing",
+            "pct": 9.2
+          },
+          {
+            "industry": "Electrical Equipment",
+            "pct": 8.54
+          },
+          {
+            "industry": "Pharmaceuticals & Biotechnology",
+            "pct": 6.49
+          },
+          {
+            "industry": "Healthcare Services",
+            "pct": 5.25
+          },
+          {
+            "industry": "Transport Services",
+            "pct": 3.49
+          },
+          {
+            "industry": "Financial Technology (Fintech)",
+            "pct": 3.22
+          },
+          {
+            "industry": "Aerospace & Defense",
+            "pct": 3.04
+          },
+          {
+            "industry": "Telecom - Services",
+            "pct": 2.92
+          },
+          {
+            "industry": "IT - Software",
+            "pct": 2.68
+          },
+          {
+            "industry": "Industrial Products",
+            "pct": 2.52
+          },
+          {
+            "industry": "Consumer Durables",
+            "pct": 2.25
+          },
+          {
+            "industry": "Beverages",
+            "pct": 2.11
+          },
+          {
+            "industry": "Power",
+            "pct": 1
+          },
+          {
+            "industry": "Industrial Manufacturing",
+            "pct": 0.89
+          }
+        ]
+      }
+    },
+    "12": {
+      "mfId": 152954,
+      "mfapi": {
+        "fundHouse": "Tata Mutual Fund",
+        "category": "Other Scheme - Index Funds"
+      },
+      "ter": {
+        "latest": 1.19,
+        "date": "2026-12-13",
+        "plan": "Regular"
+      },
+      "metrics": {
+        "benchmark": "NIFTY 500",
+        "category": "Index Fund - Sectoral & Thematic",
+        "asOf": "2026-12-11",
+        "1Y": {
+          "trailingCagr": 32.1,
+          "alpha": 23.38,
+          "beta": 1.33,
+          "upsideCapture": 146.49,
+          "downsideCapture": 59.74,
+          "sharpe": 0.71,
+          "sortino": 1.79,
+          "volatility": 30.97,
+          "maxDrawdown": -14.22
+        }
+      },
+      "holdings": {
+        "asOf": "2026-10-31",
+        "total": 19,
+        "sectors": [
+          {
+            "industry": "Capital Markets",
+            "pct": 81.97
+          }
+        ]
+      }
+    }
+  },
+  "overlap": {
+    "asOf": "2026-10-31",
+    "summary": {
+      "overallOverlapPct": 0,
+      "commonHoldingsCount": 0
+    },
+    "pairs": [
+      {
+        "a": 145112,
+        "b": 106166,
+        "pct": 41.06
+      },
+      {
+        "a": 145112,
+        "b": 117560,
+        "pct": 32.39
+      },
+      {
+        "a": 106166,
+        "b": 102885,
+        "pct": 31.01
+      },
+      {
+        "a": 106166,
+        "b": 117560,
+        "pct": 30.92
+      },
+      {
+        "a": 145112,
+        "b": 102885,
+        "pct": 24.92
+      },
+      {
+        "a": 102885,
+        "b": 117560,
+        "pct": 21.54
+      },
+      {
+        "a": 127039,
+        "b": 135797,
+        "pct": 17.39
+      },
+      {
+        "a": 145112,
+        "b": 146127,
+        "pct": 16.97
+      },
+      {
+        "a": 145112,
+        "b": 127039,
+        "pct": 15.72
+      },
+      {
+        "a": 145112,
+        "b": 133796,
+        "pct": 15.17
+      },
+      {
+        "a": 106166,
+        "b": 133796,
+        "pct": 14.36
+      },
+      {
+        "a": 102885,
+        "b": 133796,
+        "pct": 14.02
+      },
+      {
+        "a": 106166,
+        "b": 146127,
+        "pct": 13.81
+      },
+      {
+        "a": 145112,
+        "b": 135797,
+        "pct": 13.48
+      },
+      {
+        "a": 135797,
+        "b": 117560,
+        "pct": 12.68
+      },
+      {
+        "a": 127039,
+        "b": 152954,
+        "pct": 12.13
+      },
+      {
+        "a": 127039,
+        "b": 117560,
+        "pct": 11.68
+      },
+      {
+        "a": 102885,
+        "b": 135797,
+        "pct": 10.86
+      },
+      {
+        "a": 106166,
+        "b": 135797,
+        "pct": 9.91
+      },
+      {
+        "a": 146127,
+        "b": 135797,
+        "pct": 9.24
+      },
+      {
+        "a": 106166,
+        "b": 127039,
+        "pct": 9.03
+      },
+      {
+        "a": 127039,
+        "b": 102885,
+        "pct": 8.35
+      },
+      {
+        "a": 146127,
+        "b": 127039,
+        "pct": 7.81
+      },
+      {
+        "a": 133796,
+        "b": 117560,
+        "pct": 6.88
+      },
+      {
+        "a": 127039,
+        "b": 133796,
+        "pct": 6.83
+      },
+      {
+        "a": 146127,
+        "b": 152954,
+        "pct": 6
+      },
+      {
+        "a": 135797,
+        "b": 133796,
+        "pct": 5.01
+      },
+      {
+        "a": 146127,
+        "b": 117560,
+        "pct": 4.72
+      },
+      {
+        "a": 146127,
+        "b": 133796,
+        "pct": 4.28
+      },
+      {
+        "a": 145112,
+        "b": 152954,
+        "pct": 4.1
+      },
+      {
+        "a": 146127,
+        "b": 102885,
+        "pct": 1.93
+      },
+      {
+        "a": 106166,
+        "b": 152954,
+        "pct": 1
+      },
+      {
+        "a": 135797,
+        "b": 152954,
+        "pct": 0.69
+      },
+      {
+        "a": 102885,
+        "b": 152954,
+        "pct": 0
+      },
+      {
+        "a": 133796,
+        "b": 152954,
+        "pct": 0
+      },
+      {
+        "a": 117560,
+        "b": 152954,
+        "pct": 0
+      }
+    ]
+  },
+  "errors": []
+}
